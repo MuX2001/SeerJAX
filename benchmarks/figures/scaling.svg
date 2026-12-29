@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1148" viewBox="0 0 1180 1148">
+<title>Fixed 1v1 throughput by batch size, independent repeat on 29 December 2026</title>
+<desc>Both axes use log scales. The upper panel advances one step per call and the lower panel advances 64 steps with preloaded actions. The CPU leads at batch one. All three specialized GPU implementations lead at batch 16,384. Results apply only to this historical duel.</desc>
+<rect width="1180" height="1148" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32.00" y="46.00" text-anchor="start" font-size="36" font-weight="700" fill="#10243B">Fixed 1v1 throughput by batch size</text>
+<text x="1146.00" y="44.00" text-anchor="end" font-size="18" font-weight="700" fill="#405774">29 DEC 2026    /    REPEAT RUN</text>
+<text x="34.00" y="81.00" text-anchor="start" font-size="22" font-weight="400" fill="#405774">Preloaded actions   ·   Intel Core i5-12600KF   /   NVIDIA GeForce RTX 5060 Ti   ·   WSL2</text>
+<line x1="34.00" y1="104.00" x2="1146.00" y2="104.00" stroke="#D6E1EA" stroke-width="2"/>
+<text x="34.00" y="146.00" text-anchor="start" font-size="26" font-weight="700" fill="#10243B">T = 1     /     Single step</text>
+<text x="1146.00" y="145.00" text-anchor="end" font-size="21" font-weight="400" fill="#405774">Million joint steps per second</text>
+<rect x="106" y="174" width="825.0" height="381" fill="#F7FAFC"/>
+<line x1="106.00" y1="510.62" x2="931.00" y2="510.62" stroke="#D6E1EA" stroke-width="1"/>
+<text x="90.00" y="517.62" text-anchor="end" font-size="20" font-weight="400" fill="#405774">0.01</text>
+<line x1="106.00" y1="447.12" x2="931.00" y2="447.12" stroke="#D6E1EA" stroke-width="1"/>
+<text x="90.00" y="454.12" text-anchor="end" font-size="20" font-weight="400" fill="#405774">0.1</text>
+<line x1="106.00" y1="383.62" x2="931.00" y2="383.62" stroke="#D6E1EA" stroke-width="1"/>
+<text x="90.00" y="390.62" text-anchor="end" font-size="20" font-weight="400" fill="#405774">1</text>
+<line x1="106.00" y1="320.12" x2="931.00" y2="320.12" stroke="#D6E1EA" stroke-width="1"/>
+<text x="90.00" y="327.12" text-anchor="end" font-size="20" font-weight="400" fill="#405774">10</text>
+<line x1="106.00" y1="256.62" x2="931.00" y2="256.62" stroke="#D6E1EA" stroke-width="1"/>
+<text x="90.00" y="263.62" text-anchor="end" font-size="20" font-weight="400" fill="#405774">100</text>
+<line x1="106.00" y1="193.12" x2="931.00" y2="193.12" stroke="#D6E1EA" stroke-width="1"/>
+<text x="90.00" y="200.12" text-anchor="end" font-size="20" font-weight="400" fill="#405774">1,000</text>
+<line x1="106.00" y1="174.00" x2="106.00" y2="555.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="106.00" y="586.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">1</text>
+<line x1="216.00" y1="174.00" x2="216.00" y2="555.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="216.00" y="586.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">4</text>
+<line x1="326.00" y1="174.00" x2="326.00" y2="555.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="326.00" y="586.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">16</text>
+<line x1="436.00" y1="174.00" x2="436.00" y2="555.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="436.00" y="586.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">64</text>
+<line x1="546.00" y1="174.00" x2="546.00" y2="555.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="546.00" y="586.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">256</text>
+<line x1="656.00" y1="174.00" x2="656.00" y2="555.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="656.00" y="586.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">1,024</text>
+<line x1="766.00" y1="174.00" x2="766.00" y2="555.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="766.00" y="586.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">4,096</text>
+<line x1="876.00" y1="174.00" x2="876.00" y2="555.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="863.00" y="586.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">16,384</text>
+<line x1="931.00" y1="174.00" x2="931.00" y2="555.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="948.00" y="586.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">32,768</text>
+<path d="M106.00 385.48 L216.00 367.38 L271.00 358.11 L303.17 351.69 L326.00 345.61 L381.00 335.64 L436.00 346.79 L491.00 443.87 L546.00 320.31 L601.00 325.24 L633.17 314.36 L656.00 326.98 L711.00 329.77 L766.00 338.33 L821.00 335.98 L853.17 332.61 L876.00 333.05 L931.00 335.49" stroke="#46556E" stroke-width="3.6" stroke-linejoin="round" fill="none"/>
+<path d="M931.00 335.49 L954.0 335.49 H968" fill="none" stroke="#46556E" stroke-width="1.8"/>
+<rect x="101.50" y="380.98" width="9" height="9" fill="#46556E"/>
+<rect x="211.50" y="362.88" width="9" height="9" fill="#46556E"/>
+<rect x="266.50" y="353.61" width="9" height="9" fill="#46556E"/>
+<rect x="298.67" y="347.19" width="9" height="9" fill="#46556E"/>
+<rect x="321.50" y="341.11" width="9" height="9" fill="#46556E"/>
+<rect x="376.50" y="331.14" width="9" height="9" fill="#46556E"/>
+<rect x="431.50" y="342.29" width="9" height="9" fill="#46556E"/>
+<rect x="486.50" y="439.37" width="9" height="9" fill="#46556E"/>
+<rect x="541.50" y="315.81" width="9" height="9" fill="#46556E"/>
+<rect x="596.50" y="320.74" width="9" height="9" fill="#46556E"/>
+<rect x="628.67" y="309.86" width="9" height="9" fill="#46556E"/>
+<rect x="651.50" y="322.48" width="9" height="9" fill="#46556E"/>
+<rect x="706.50" y="325.27" width="9" height="9" fill="#46556E"/>
+<rect x="761.50" y="333.83" width="9" height="9" fill="#46556E"/>
+<rect x="816.50" y="331.48" width="9" height="9" fill="#46556E"/>
+<rect x="848.67" y="328.11" width="9" height="9" fill="#46556E"/>
+<rect x="871.50" y="328.55" width="9" height="9" fill="#46556E"/>
+<rect x="926.50" y="330.99" width="9" height="9" fill="#46556E"/>
+<text x="977.00" y="342.49" text-anchor="start" font-size="21" font-weight="700" fill="#46556E">OpenSeer CPU</text>
+<path d="M106.00 528.35 L216.00 487.89 L271.00 477.44 L303.17 460.14 L326.00 452.74 L381.00 434.07 L436.00 432.34 L491.00 399.56 L546.00 387.32 L601.00 366.59 L633.17 357.81 L656.00 350.20 L711.00 370.58 L766.00 354.79 L821.00 332.39 L853.17 322.70 L876.00 313.20 L931.00 295.63" stroke="#2654C9" stroke-width="3.6" stroke-linejoin="round" fill="none"/>
+<path d="M931.00 295.63 L954.0 295.63 H968" fill="none" stroke="#2654C9" stroke-width="1.8"/>
+<circle cx="106.00" cy="528.35" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="216.00" cy="487.89" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="271.00" cy="477.44" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="303.17" cy="460.14" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="326.00" cy="452.74" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="381.00" cy="434.07" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="436.00" cy="432.34" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="491.00" cy="399.56" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="546.00" cy="387.32" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="601.00" cy="366.59" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="633.17" cy="357.81" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="656.00" cy="350.20" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="711.00" cy="370.58" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="766.00" cy="354.79" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="821.00" cy="332.39" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="853.17" cy="322.70" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="876.00" cy="313.20" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="931.00" cy="295.63" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<text x="977.00" y="302.63" text-anchor="start" font-size="21" font-weight="700" fill="#2654C9">Pure JAX</text>
+<path d="M106.00 471.64 L216.00 432.12 L271.00 425.32 L303.17 412.53 L326.00 396.33 L381.00 383.57 L436.00 371.27 L491.00 340.91 L546.00 331.08 L601.00 316.44 L633.17 290.05 L656.00 287.58 L711.00 266.81 L766.00 263.10 L821.00 232.60 L853.17 232.88 L876.00 212.74 L931.00 206.94" stroke="#00765F" stroke-width="3.6" stroke-linejoin="round" fill="none"/>
+<path d="M931.00 206.94 L954.0 194.94 H968" fill="none" stroke="#00765F" stroke-width="1.8"/>
+<circle cx="106.00" cy="471.64" r="5.5" fill="#00765F"/>
+<circle cx="216.00" cy="432.12" r="5.5" fill="#00765F"/>
+<circle cx="271.00" cy="425.32" r="5.5" fill="#00765F"/>
+<circle cx="303.17" cy="412.53" r="5.5" fill="#00765F"/>
+<circle cx="326.00" cy="396.33" r="5.5" fill="#00765F"/>
+<circle cx="381.00" cy="383.57" r="5.5" fill="#00765F"/>
+<circle cx="436.00" cy="371.27" r="5.5" fill="#00765F"/>
+<circle cx="491.00" cy="340.91" r="5.5" fill="#00765F"/>
+<circle cx="546.00" cy="331.08" r="5.5" fill="#00765F"/>
+<circle cx="601.00" cy="316.44" r="5.5" fill="#00765F"/>
+<circle cx="633.17" cy="290.05" r="5.5" fill="#00765F"/>
+<circle cx="656.00" cy="287.58" r="5.5" fill="#00765F"/>
+<circle cx="711.00" cy="266.81" r="5.5" fill="#00765F"/>
+<circle cx="766.00" cy="263.10" r="5.5" fill="#00765F"/>
+<circle cx="821.00" cy="232.60" r="5.5" fill="#00765F"/>
+<circle cx="853.17" cy="232.88" r="5.5" fill="#00765F"/>
+<circle cx="876.00" cy="212.74" r="5.5" fill="#00765F"/>
+<circle cx="931.00" cy="206.94" r="5.5" fill="#00765F"/>
+<text x="977.00" y="201.94" text-anchor="start" font-size="21" font-weight="700" fill="#00765F">CUDA</text>
+<path d="M106.00 483.54 L216.00 443.80 L271.00 436.73 L303.17 427.94 L326.00 406.71 L381.00 388.65 L436.00 384.32 L491.00 359.01 L546.00 335.45 L601.00 318.70 L633.17 307.04 L656.00 303.22 L711.00 284.72 L766.00 270.10 L821.00 251.67 L853.17 240.10 L876.00 227.40 L931.00 214.52" stroke="#BD490D" stroke-width="3.6" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M931.00 214.52 L954.0 230.52 H968" fill="none" stroke="#BD490D" stroke-width="1.8"/>
+<path d="M106.00 477.54 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M216.00 437.80 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M271.00 430.73 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M303.17 421.94 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M326.00 400.71 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M381.00 382.65 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M436.00 378.32 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M491.00 353.01 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M546.00 329.45 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M601.00 312.70 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M633.17 301.04 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M656.00 297.22 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M711.00 278.72 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M766.00 264.10 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M821.00 245.67 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M853.17 234.10 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M876.00 221.40 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M931.00 208.52 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<text x="977.00" y="237.52" text-anchor="start" font-size="21" font-weight="700" fill="#BD490D">Triton</text>
+<line x1="497.00" y1="449.87" x2="526.00" y2="483.87" stroke="#46556E" stroke-width="1.6"/>
+<text x="535.00" y="493.87" text-anchor="start" font-size="20" font-weight="700" fill="#46556E">CPU at B = 128</text>
+<text x="535.00" y="519.87" text-anchor="start" font-size="19" font-weight="400" fill="#405774">16 threads in this run</text>
+<text x="34.00" y="637.00" text-anchor="start" font-size="26" font-weight="700" fill="#10243B">T = 64     /     64 consecutive steps</text>
+<text x="1146.00" y="636.00" text-anchor="end" font-size="21" font-weight="400" fill="#405774">Million joint steps per second</text>
+<rect x="106" y="665" width="770.0" height="381" fill="#F7FAFC"/>
+<line x1="106.00" y1="1001.62" x2="876.00" y2="1001.62" stroke="#D6E1EA" stroke-width="1"/>
+<text x="90.00" y="1008.62" text-anchor="end" font-size="20" font-weight="400" fill="#405774">0.1</text>
+<line x1="106.00" y1="938.12" x2="876.00" y2="938.12" stroke="#D6E1EA" stroke-width="1"/>
+<text x="90.00" y="945.12" text-anchor="end" font-size="20" font-weight="400" fill="#405774">1</text>
+<line x1="106.00" y1="874.62" x2="876.00" y2="874.62" stroke="#D6E1EA" stroke-width="1"/>
+<text x="90.00" y="881.62" text-anchor="end" font-size="20" font-weight="400" fill="#405774">10</text>
+<line x1="106.00" y1="811.12" x2="876.00" y2="811.12" stroke="#D6E1EA" stroke-width="1"/>
+<text x="90.00" y="818.12" text-anchor="end" font-size="20" font-weight="400" fill="#405774">100</text>
+<line x1="106.00" y1="747.62" x2="876.00" y2="747.62" stroke="#D6E1EA" stroke-width="1"/>
+<text x="90.00" y="754.62" text-anchor="end" font-size="20" font-weight="400" fill="#405774">1,000</text>
+<line x1="106.00" y1="684.12" x2="876.00" y2="684.12" stroke="#D6E1EA" stroke-width="1"/>
+<text x="90.00" y="691.12" text-anchor="end" font-size="20" font-weight="400" fill="#405774">10,000</text>
+<line x1="106.00" y1="665.00" x2="106.00" y2="1046.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="106.00" y="1077.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">1</text>
+<line x1="216.00" y1="665.00" x2="216.00" y2="1046.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="216.00" y="1077.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">4</text>
+<line x1="326.00" y1="665.00" x2="326.00" y2="1046.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="326.00" y="1077.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">16</text>
+<line x1="436.00" y1="665.00" x2="436.00" y2="1046.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="436.00" y="1077.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">64</text>
+<line x1="546.00" y1="665.00" x2="546.00" y2="1046.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="546.00" y="1077.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">256</text>
+<line x1="656.00" y1="665.00" x2="656.00" y2="1046.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="656.00" y="1077.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">1,024</text>
+<line x1="766.00" y1="665.00" x2="766.00" y2="1046.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="766.00" y="1077.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">4,096</text>
+<line x1="876.00" y1="665.00" x2="876.00" y2="1046.00" stroke="#D6E1EA" stroke-width="1"/>
+<text x="876.00" y="1077.00" text-anchor="middle" font-size="20" font-weight="400" fill="#405774">16,384</text>
+<path d="M106.00 914.54 L216.00 888.90 L271.00 878.23 L303.17 876.81 L326.00 874.99 L381.00 878.21 L436.00 870.30 L491.00 866.41 L546.00 875.86 L601.00 868.00 L633.17 865.56 L656.00 862.44 L711.00 863.61 L766.00 863.72 L821.00 860.71 L876.00 860.22" stroke="#46556E" stroke-width="3.6" stroke-linejoin="round" fill="none"/>
+<path d="M876.00 860.22 L899.0 860.22 H968" fill="none" stroke="#46556E" stroke-width="1.8"/>
+<rect x="101.50" y="910.04" width="9" height="9" fill="#46556E"/>
+<rect x="211.50" y="884.40" width="9" height="9" fill="#46556E"/>
+<rect x="266.50" y="873.73" width="9" height="9" fill="#46556E"/>
+<rect x="298.67" y="872.31" width="9" height="9" fill="#46556E"/>
+<rect x="321.50" y="870.49" width="9" height="9" fill="#46556E"/>
+<rect x="376.50" y="873.71" width="9" height="9" fill="#46556E"/>
+<rect x="431.50" y="865.80" width="9" height="9" fill="#46556E"/>
+<rect x="486.50" y="861.91" width="9" height="9" fill="#46556E"/>
+<rect x="541.50" y="871.36" width="9" height="9" fill="#46556E"/>
+<rect x="596.50" y="863.50" width="9" height="9" fill="#46556E"/>
+<rect x="628.67" y="861.06" width="9" height="9" fill="#46556E"/>
+<rect x="651.50" y="857.94" width="9" height="9" fill="#46556E"/>
+<rect x="706.50" y="859.11" width="9" height="9" fill="#46556E"/>
+<rect x="761.50" y="859.22" width="9" height="9" fill="#46556E"/>
+<rect x="816.50" y="856.21" width="9" height="9" fill="#46556E"/>
+<rect x="871.50" y="855.72" width="9" height="9" fill="#46556E"/>
+<text x="977.00" y="867.22" text-anchor="start" font-size="21" font-weight="700" fill="#46556E">OpenSeer CPU</text>
+<path d="M106.00 1033.79 L216.00 985.15 L271.00 965.74 L303.17 954.74 L326.00 946.62 L381.00 927.71 L436.00 908.75 L491.00 889.69 L546.00 871.01 L601.00 854.51 L633.17 841.01 L656.00 832.34 L711.00 800.08 L766.00 790.73 L821.00 775.56 L876.00 759.33" stroke="#2654C9" stroke-width="3.6" stroke-linejoin="round" fill="none"/>
+<path d="M876.00 759.33 L899.0 759.33 H968" fill="none" stroke="#2654C9" stroke-width="1.8"/>
+<circle cx="106.00" cy="1033.79" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="216.00" cy="985.15" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="271.00" cy="965.74" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="303.17" cy="954.74" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="326.00" cy="946.62" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="381.00" cy="927.71" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="436.00" cy="908.75" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="491.00" cy="889.69" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="546.00" cy="871.01" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="601.00" cy="854.51" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="633.17" cy="841.01" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="656.00" cy="832.34" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="711.00" cy="800.08" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="766.00" cy="790.73" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="821.00" cy="775.56" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<circle cx="876.00" cy="759.33" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
+<text x="977.00" y="766.33" text-anchor="start" font-size="21" font-weight="700" fill="#2654C9">Pure JAX</text>
+<path d="M106.00 923.89 L216.00 894.43 L271.00 879.93 L303.17 864.97 L326.00 856.40 L381.00 841.22 L436.00 821.62 L491.00 807.11 L546.00 791.64 L601.00 765.23 L633.17 753.16 L656.00 742.53 L711.00 730.72 L766.00 707.47 L821.00 693.20 L876.00 682.86" stroke="#00765F" stroke-width="3.6" stroke-linejoin="round" fill="none"/>
+<path d="M876.00 682.86 L899.0 670.86 H968" fill="none" stroke="#00765F" stroke-width="1.8"/>
+<circle cx="106.00" cy="923.89" r="5.5" fill="#00765F"/>
+<circle cx="216.00" cy="894.43" r="5.5" fill="#00765F"/>
+<circle cx="271.00" cy="879.93" r="5.5" fill="#00765F"/>
+<circle cx="303.17" cy="864.97" r="5.5" fill="#00765F"/>
+<circle cx="326.00" cy="856.40" r="5.5" fill="#00765F"/>
+<circle cx="381.00" cy="841.22" r="5.5" fill="#00765F"/>
+<circle cx="436.00" cy="821.62" r="5.5" fill="#00765F"/>
+<circle cx="491.00" cy="807.11" r="5.5" fill="#00765F"/>
+<circle cx="546.00" cy="791.64" r="5.5" fill="#00765F"/>
+<circle cx="601.00" cy="765.23" r="5.5" fill="#00765F"/>
+<circle cx="633.17" cy="753.16" r="5.5" fill="#00765F"/>
+<circle cx="656.00" cy="742.53" r="5.5" fill="#00765F"/>
+<circle cx="711.00" cy="730.72" r="5.5" fill="#00765F"/>
+<circle cx="766.00" cy="707.47" r="5.5" fill="#00765F"/>
+<circle cx="821.00" cy="693.20" r="5.5" fill="#00765F"/>
+<circle cx="876.00" cy="682.86" r="5.5" fill="#00765F"/>
+<text x="977.00" y="677.86" text-anchor="start" font-size="21" font-weight="700" fill="#00765F">CUDA</text>
+<path d="M106.00 946.64 L216.00 896.68 L271.00 876.48 L303.17 872.58 L326.00 858.34 L381.00 845.12 L436.00 826.11 L491.00 807.14 L546.00 788.31 L601.00 767.40 L633.17 758.11 L656.00 753.19 L711.00 729.51 L766.00 717.98 L821.00 700.50 L876.00 693.65" stroke="#BD490D" stroke-width="3.6" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
+<path d="M876.00 693.65 L899.0 709.65 H968" fill="none" stroke="#BD490D" stroke-width="1.8"/>
+<path d="M106.00 940.64 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M216.00 890.68 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M271.00 870.48 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M303.17 866.58 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M326.00 852.34 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M381.00 839.12 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M436.00 820.11 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M491.00 801.14 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M546.00 782.31 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M601.00 761.40 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M633.17 752.11 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M656.00 747.19 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M711.00 723.51 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M766.00 711.98 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M821.00 694.50 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<path d="M876.00 687.65 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
+<text x="977.00" y="716.65" text-anchor="start" font-size="21" font-weight="700" fill="#BD490D">Triton</text>
+<text x="491.00" y="1113.00" text-anchor="middle" font-size="23" font-weight="700" fill="#10243B">Batch size B  ·  concurrent matches</text>
+<text x="1146.00" y="1113.00" text-anchor="end" font-size="20" font-weight="400" fill="#405774">Log scales</text>
+</g>
+</svg>

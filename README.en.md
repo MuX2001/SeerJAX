@@ -28,18 +28,18 @@ SeerJAX simulates Seer battles in parallel with JAX on NVIDIA GPUs. Team selecti
 *The diagram shows the full research workflow. This release includes the offline engine and extension interfaces. Self-play training and policy updates appear here for context.*
 
 <p align="center">
-  <strong>6v6 training throughput · 40.79×</strong> · Same JAX MLP + PPO<br>
-  SeerJAX <strong>160,505 steps/s</strong> · Fight Lab <strong>3,935 steps/s</strong>
+  <strong>6v6 self-play training · Full OpenSeer rules</strong><br>
+  8,192 battles · SeerJAX GPU <strong>280,783 steps/s</strong> · OpenSeer CPU (16 threads) <strong>216,735 steps/s</strong>
 </p>
 
 <p align="center">
   <a href="architecture.png">Full size</a> ·
   <a href="docs/stack.html">Interactive diagram (open in a local clone, Chinese)</a> ·
-  <a href="#performance">Measurement details</a> ·
+  <a href="#performance">Training throughput</a> ·
   <a href="extras/README.md">CUDA C++ and Triton</a>
 </p>
 
-Both historical comparisons used the original `seerjax-v1` engine and **128 parallel 6v6 battles** on one RTX 5060 Ti. With equal-sized Transformers, SeerJAX reached **5,399 steps/s** and Fight Lab’s native PyTorch PPO reached **2,002 steps/s**. That gives SeerJAX [2.70× the end-to-end training throughput](#performance).
+Both environments used the same JAX MLP and PPO optimizer on an RTX 5060 Ti. Native OpenSeer led at 128, 1,024 and 4,096 battles. At 8,192 the port delivered **1.30×** the throughput of the faster native configuration at that batch size. Comparing each system’s best measured batch size gives **1.10×**. [Results and measurement details](benchmarks/README.md#english)
 
 ## Quick start
 
@@ -78,7 +78,19 @@ Run `python -m pytest -q` on CUDA. Tests requiring optional snapshots are skippe
 
 ## Performance
 
-These **end-to-end 6v6 self-play training** results were recorded on December 29, 2026 with the original `seerjax-v1` engine. Within each comparison the systems shared the pet pool, initial lineups and battle seeds. Each engine reset subsequent games independently.
+### Full OpenSeer rules · 6v6 training
+
+![End-to-end PPO throughput of the GPU port and native CPU environment at different batch sizes](benchmarks/figures/throughput.svg)
+
+The comparison uses OpenSeer 1.3.16 (`9417bbca`). Both pipelines sample actions during each game, advance battles, restart finished games from a shared pool of prebuilt openings and update the same type of policy. Native OpenSeer uses 8 or 16 CPU threads on an i5-12600KF and transfers data to and from the GPU. The port keeps the training loop on the GPU. Timing excludes drafting, opening generation, compilation and warm-up.
+
+[Training and engine results](benchmarks/README.md#english) · [Per-seed data](benchmarks/training.csv) · [Port validation](benchmarks/fidelity.md#english) · [Specialized 1v1 GPU implementations](benchmarks/scaling.md#english-summary)
+
+### Historical training results · `seerjax-v1`
+
+Before the full port, the original SeerJAX engine delivered **2.72×** and **3.72×** the throughput of the native OpenSeer environment connected to JAX PPO at 128 and 4,096 parallel battles. Those systems differed in rules, observations and reset behavior. The [historical results](benchmarks/historical.md#english-summary) also include standalone simulation and Fight Lab comparisons.
+
+Both Fight Lab comparisons used **128 parallel battles** on December 29, 2026. Within each comparison the two systems shared the pet pool, initial lineups and battle seeds.
 
 | Comparison | SeerJAX (steps/s) | Fight Lab (steps/s) | Throughput ratio |
 | --- | ---: | ---: | ---: |

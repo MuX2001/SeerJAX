@@ -30,18 +30,18 @@ SeerJAX 用 JAX 在 NVIDIA GPU 上并行模拟《赛尔号》对战。组队、�
 *原图展示完整研究流程。公开版包含离线对战引擎与扩展接口，图中的自博弈训练和策略更新仅用于说明研究背景。*
 
 <p align="center">
-  <strong>6v6 训练吞吐 · 40.79×</strong> · 同一套 JAX MLP + PPO<br>
-  SeerJAX <strong>160,505 步/秒</strong> · Fight Lab <strong>3,935 步/秒</strong>
+  <strong>完整 OpenSeer 规则 · 6v6 自博弈训练</strong><br>
+  并行 8,192 场 · SeerJAX GPU <strong>280,783 步/秒</strong> · OpenSeer 原生 16 线程 <strong>216,735 步/秒</strong>
 </p>
 
 <p align="center">
   <a href="architecture.png">查看原图</a> ·
   <a href="docs/stack.html">交互架构图（在本地仓库打开）</a> ·
-  <a href="#性能对比">测速详情</a> ·
+  <a href="#性能对比">训练吞吐</a> ·
   <a href="extras/README.md">CUDA C++ 与 Triton</a>
 </p>
 
-两组历史测速都使用原引擎 `seerjax-v1`，在单张 RTX 5060 Ti 上并行运行 **128 场 6v6**。换用相同规模的 Transformer 后，SeerJAX 达到 **5,399 步/秒**，训练吞吐为 Fight Lab 原生 PyTorch PPO（**2,002 步/秒**）的 [2.70 倍](#性能对比)。
+两边在同一张 RTX 5060 Ti 上运行相同的 JAX MLP 和 PPO 更新。原版在 128、1,024 和 4,096 路时训练更快。8,192 路时，移植版的训练吞吐为同批量原版的 **1.30 倍**。若各取四档中的最高吞吐，移植版为原版的 **1.10 倍**。[查看实测结果与计时范围](benchmarks/README.md)
 
 ## 快速开始
 
@@ -85,7 +85,19 @@ OpenSeer 6v6 加载[完整图鉴和装备表](docs/data.md#完整图鉴)。双�
 
 ## 性能对比
 
-以下是 2026 年 12 月 29 日原引擎 `seerjax-v1` 的 **6v6 端到端自博弈训练吞吐**。两组实验各自共用精灵池、首批阵容和对战种子，后续由各引擎自动重开。
+### 完整 OpenSeer 规则下的 6v6 训练
+
+![完整图鉴移植版和原生 OpenSeer 接入同一套 JAX PPO 后的训练吞吐](benchmarks/figures/throughput.svg)
+
+本次对照固定 OpenSeer 1.3.16（`9417bbca`）。两边实时选招、结算对战，从同一初态池轮换重开，并更新策略。原版用 i5-12600KF 的 8 或 16 个线程执行对战，计入与 GPU 的双向传输。移植版在 GPU 上完成训练循环。计时排除组队、禁选、初态池生成、编译和预热。
+
+[训练与引擎分项结果](benchmarks/README.md) · [各随机种子的计时](benchmarks/training.csv) · [移植一致性验证](benchmarks/fidelity.md) · [固定 1v1 多后端对比](benchmarks/scaling.md)
+
+### 原引擎 `seerjax-v1` 的历史训练结果
+
+完整移植前，原引擎在 128 和 4,096 场并行时，训练吞吐分别为 OpenSeer 原生环境接入 JAX PPO 的 **2.72×** 和 **3.72×**。当时双方的规则、观测和重开方式有差异。[历史报告](benchmarks/historical.md)也保留了连续模拟与 Fight Lab 对照。
+
+以下两组 Fight Lab 对照均在 2026 年 12 月 29 日并行运行 **128 场 6v6**。每组内两边共用精灵池、首批阵容和对战种子。
 
 | 对照条件 | SeerJAX（步/秒） | Fight Lab（步/秒） | 吞吐比 |
 | --- | ---: | ---: | ---: |

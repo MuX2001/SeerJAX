@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="719" viewBox="0 0 1120 719">
+<title>Full OpenSeer rules, 6v6 PPO training throughput</title>
+<desc>Each group compares the SeerJAX GPU port with native OpenSeer on 8 and 16 CPU threads. All three use the same JAX PPO learner.</desc>
+<rect width="1120" height="719" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34" y="48" fill="#10243B" font-size="36" font-weight="700" text-anchor="start">6v6 PPO training throughput</text>
+<text x="1086" y="46" fill="#405774" font-size="18" font-weight="700" text-anchor="end">FULL RULES    /    30 DEC 2026</text>
+<text x="35" y="83" fill="#405774" font-size="22" font-weight="400" text-anchor="start">OpenSeer 1.3.16    ·    RTX 5060 Ti    ·    i5-12600KF    ·    Same JAX MLP and PPO updates</text>
+<rect x="36" y="112" width="23" height="16" rx="3" fill="#2859C5"/>
+<text x="69" y="128" fill="#10243B" font-size="22" font-weight="600" text-anchor="start">SeerJAX GPU</text>
+<rect x="303" y="112" width="23" height="16" rx="3" fill="#007A76"/>
+<text x="336" y="128" fill="#10243B" font-size="22" font-weight="600" text-anchor="start">OpenSeer CPU · 8 threads</text>
+<rect x="684" y="112" width="23" height="16" rx="3" fill="#8294A8"/>
+<text x="717" y="128" fill="#10243B" font-size="22" font-weight="600" text-anchor="start">OpenSeer CPU · 16 threads</text>
+<text x="36" y="175" fill="#405774" font-size="19" font-weight="600" text-anchor="start">Battles</text>
+<line x1="170.0" x2="170.0" y1="186" y2="664" stroke="#DEE7F0" stroke-width="1.5"/>
+<text x="170.0" y="175" fill="#405774" font-size="18" font-weight="400" text-anchor="middle">0</text>
+<line x1="327.6" x2="327.6" y1="186" y2="664" stroke="#DEE7F0" stroke-width="1.5"/>
+<text x="327.6" y="175" fill="#405774" font-size="18" font-weight="400" text-anchor="middle">75k</text>
+<line x1="485.2" x2="485.2" y1="186" y2="664" stroke="#DEE7F0" stroke-width="1.5"/>
+<text x="485.2" y="175" fill="#405774" font-size="18" font-weight="400" text-anchor="middle">150k</text>
+<line x1="642.8" x2="642.8" y1="186" y2="664" stroke="#DEE7F0" stroke-width="1.5"/>
+<text x="642.8" y="175" fill="#405774" font-size="18" font-weight="400" text-anchor="middle">225k</text>
+<line x1="800.4" x2="800.4" y1="186" y2="664" stroke="#DEE7F0" stroke-width="1.5"/>
+<text x="800.4" y="175" fill="#405774" font-size="18" font-weight="400" text-anchor="middle">300k</text>
+<line x1="958.0" x2="958.0" y1="186" y2="664" stroke="#DEE7F0" stroke-width="1.5"/>
+<text x="958.0" y="175" fill="#405774" font-size="18" font-weight="400" text-anchor="middle">375k</text>
+<text x="36" y="250" fill="#10243B" font-size="26" font-weight="700" text-anchor="start">128</text>
+<rect x="170" y="197" width="13.20" height="23" rx="3" fill="#2859C5"/>
+<text x="193" y="216" fill="#10243B" font-size="21" font-weight="600" text-anchor="start">6,282</text>
+<rect x="170" y="229" width="94.41" height="23" rx="3" fill="#007A76"/>
+<text x="274" y="248" fill="#10243B" font-size="21" font-weight="600" text-anchor="start">44,928</text>
+<rect x="170" y="261" width="93.26" height="23" rx="3" fill="#8294A8"/>
+<text x="273" y="280" fill="#10243B" font-size="21" font-weight="600" text-anchor="start">44,379</text>
+<text x="36" y="371" fill="#10243B" font-size="26" font-weight="700" text-anchor="start">1,024</text>
+<rect x="170" y="318" width="96.23" height="23" rx="3" fill="#2859C5"/>
+<text x="276" y="337" fill="#10243B" font-size="21" font-weight="600" text-anchor="start">45,793</text>
+<rect x="170" y="350" width="333.42" height="23" rx="3" fill="#007A76"/>
+<text x="513" y="369" fill="#10243B" font-size="21" font-weight="600" text-anchor="start">158,670</text>
+<rect x="170" y="382" width="341.19" height="23" rx="3" fill="#8294A8"/>
+<text x="521" y="401" fill="#10243B" font-size="21" font-weight="600" text-anchor="start">162,367</text>
+<text x="36" y="492" fill="#10243B" font-size="26" font-weight="700" text-anchor="start">4,096</text>
+<rect x="170" y="439" width="349.46" height="23" rx="3" fill="#2859C5"/>
+<text x="529" y="458" fill="#10243B" font-size="21" font-weight="600" text-anchor="start">166,302</text>
+<rect x="170" y="471" width="511.02" height="23" rx="3" fill="#007A76"/>
+<text x="691" y="490" fill="#10243B" font-size="21" font-weight="600" text-anchor="start">243,189</text>
+<rect x="170" y="503" width="536.33" height="23" rx="3" fill="#8294A8"/>
+<text x="716" y="522" fill="#10243B" font-size="21" font-weight="600" text-anchor="start">255,236</text>
+<text x="36" y="613" fill="#10243B" font-size="26" font-weight="700" text-anchor="start">8,192</text>
+<rect x="170" y="560" width="590.02" height="23" rx="3" fill="#2859C5"/>
+<text x="770" y="579" fill="#10243B" font-size="21" font-weight="600" text-anchor="start">280,783</text>
+<rect x="170" y="592" width="439.40" height="23" rx="3" fill="#007A76"/>
+<text x="619" y="611" fill="#10243B" font-size="21" font-weight="600" text-anchor="start">209,106</text>
+<rect x="170" y="624" width="455.43" height="23" rx="3" fill="#8294A8"/>
+<text x="635" y="643" fill="#10243B" font-size="21" font-weight="600" text-anchor="start">216,735</text>
+<text x="36" y="699" fill="#405774" font-size="19" font-weight="400" text-anchor="start">Joint steps/s    ·    3 seeds, 15 timed windows per bar    ·    Team selection and compilation excluded</text>
+</g>
+</svg>
