@@ -1,0 +1,36 @@
+# Local settings
+.env
+.env.*
+!.env.example
+/AGENTS.md
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+
+# External inputs and generated artifacts
+/data/
+/runs/
+/artifacts/
+*.bag
+*.pcap
+*.pcapng
+*.jsonl
+*.safetensors
+*.ckpt
+*.onnx
+*.pt
+*.pth
+*.npz
+*.npy
+*.u32
+*.wasm
+*.so

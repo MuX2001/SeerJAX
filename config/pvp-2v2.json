@@ -1,0 +1,25 @@
+{
+  "types": [
+    {"en": ["grass"], "id": 1},
+    {"en": ["water"], "id": 2},
+    {"en": ["flying"], "id": 4},
+    {"en": ["normal"], "id": 8}
+  ],
+  "relations": [
+    {"type": "grass", "Opponent": [{"multiple": 0.5, "type": "grass"}, {"multiple": 2.0, "type": "water"}, {"multiple": 0.5, "type": "flying"}, {"multiple": 1.0, "type": "normal"}]},
+    {"type": "water", "Opponent": [{"multiple": 0.5, "type": "grass"}, {"multiple": 0.5, "type": "water"}, {"multiple": 1.0, "type": "flying"}, {"multiple": 1.0, "type": "normal"}]},
+    {"type": "flying", "Opponent": [{"multiple": 2.0, "type": "grass"}, {"multiple": 1.0, "type": "water"}, {"multiple": 1.0, "type": "flying"}, {"multiple": 1.0, "type": "normal"}]},
+    {"type": "normal", "Opponent": [{"multiple": 1.0, "type": "grass"}, {"multiple": 1.0, "type": "water"}, {"multiple": 1.0, "type": "flying"}, {"multiple": 1.0, "type": "normal"}]}
+  ],
+  "moves": [
+    {"accuracy": 95, "atk_num": 1, "category": 1, "crit_rate": 6.25, "effects": [], "hash": "f1166c9c", "id": 10001, "max_pp": 35, "must_hit": false, "name": "撞击", "power": 35, "priority": 0, "type": 8},
+    {"accuracy": 100, "atk_num": 1, "category": 2, "crit_rate": 6.25, "effects": [[1, []]], "hash": "5c8ce5aa", "id": 10002, "max_pp": 25, "must_hit": false, "name": "吸取", "power": 20, "priority": 0, "type": 1},
+    {"accuracy": 95, "atk_num": 1, "category": 1, "crit_rate": 25.0, "effects": [], "hash": "d441cd2c", "id": 10003, "max_pp": 25, "must_hit": false, "name": "疾风刃", "power": 55, "priority": 0, "type": 1},
+    {"accuracy": 100, "atk_num": 1, "category": 2, "crit_rate": 6.25, "effects": [[5, [5, 15, -1]]], "hash": "bf05c8c6", "id": 10005, "max_pp": 30, "must_hit": false, "name": "泡沫", "power": 20, "priority": 0, "type": 2},
+    {"accuracy": 100, "atk_num": 1, "category": 1, "crit_rate": 6.25, "effects": [], "hash": "ca1f800", "id": 10008, "max_pp": 30, "must_hit": false, "name": "电光火石", "power": 40, "priority": 1, "type": 8},
+    {"accuracy": 100, "atk_num": 1, "category": 1, "crit_rate": 6.25, "effects": [], "hash": "4dfa0d08", "id": 10009, "max_pp": 35, "must_hit": false, "name": "飞翼拍击", "power": 60, "priority": 0, "type": 4},
+    {"accuracy": 100, "atk_num": 1, "category": 4, "crit_rate": null, "effects": [[4, [1, 100, 1]]], "hash": "5aa2e4ae", "id": 20001, "max_pp": 40, "must_hit": true, "name": "缩头", "power": 0, "priority": 0, "type": 8},
+    {"accuracy": 100, "atk_num": 1, "category": 4, "crit_rate": null, "effects": [[5, [0, 100, -1]]], "hash": "6548c3b6", "id": 20002, "max_pp": 40, "must_hit": false, "name": "鸣叫", "power": 0, "priority": 0, "type": 8},
+    {"accuracy": 100, "atk_num": 1, "category": 4, "crit_rate": null, "effects": [[5, [1, 100, -1]]], "hash": "27e53ab2", "id": 20035, "max_pp": 30, "must_hit": false, "name": "摇尾巴", "power": 0, "priority": 0, "type": 8}
+  ]
+}

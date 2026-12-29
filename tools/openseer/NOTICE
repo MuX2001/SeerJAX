@@ -1,0 +1,40 @@
+OpenSeer
+版权所有 © 2026 OpenSeer 贡献者
+
+OpenSeer 是独立维护的对战模拟与强化学习项目，与淘米、DeepSeer 及其他参考项目无隶属关系。
+原创代码及配套发行的策略参数采用 Apache 许可证 2.0 版，中文参考译文见 docs/license-zh.md，以 LICENSE 原文为准。
+游戏名称、角色名称及相关内容属于各自权利人。项目许可不覆盖外部数据。
+
+配置来源为 SeerAPI/config-sources 和 SeerAPI/patch-sources。
+效果参数切片与文本代入规则参考 SeerAPI/solaris。榜单统计来自 Yozakur4/seer-pvp-ai。
+特别感谢新萌小山东、云猫猫等机制研究者和烟花噫冷丶等专栏作者。完整来源与致谢见 SOURCES.md 和 docs/references.md。
+项目结构和模型说明参考 twangrbag/DeepSeer。未分发上述项目的实现或权重。
+数据范围与依赖版本见 ASSET_AUDIT.md。
+
+SeerJAX port notes
+
+The OpenSeer notice above is retained verbatim. OpenSeer 1.3.16 is the source
+of the combat rules, registration tables, catalog structure and equipment
+calculations. The accompanying LICENSE.OpenSeer contains Apache License 2.0.
+Upstream source and provenance are available at
+https://github.com/hmty-CHEN/OpenSeer/tree/9417bbcae01e0ecd09f126341796a0c12c3705bf
+in engine/src, engine/python/seer_env, SOURCES.md and ASSET_AUDIT.md.
+
+SeerJAX changes include a freestanding offline build, per-battle scratch
+storage, a single-lane command interface, removal of tracing and host APIs,
+translation to indexed operations and static numeric data, and CUDA/JAX
+execution, observation and team-selection interfaces. The independent native
+reference is used for validation only. Neither the reference shared object nor
+the temporary WebAssembly build is a runtime dependency of the learner.
+
+The catalog uses generated configuration records from the frozen build.
+OpenSeer's ASSET_AUDIT.md identifies the following upstream data versions.
+
+SeerAPI/config-sources   c7a4b0b74afe69c342004e6db39cda0afedd3b2a
+SeerAPI/patch-sources    c6477623288e3fb7a310a0cc8fe4b83f2f913f31
+Yozakur4/seer-pvp-ai     a1a55f81da8cfe057d17ce876b12851ef59fd92f
+
+The data sources and game content remain subject to their respective terms.
+The import records the individual data hashes in manifest.json. The lowered
+graph records its array hashes in graph.json. The verification tool checks
+those hashes and binds the source tree to the pinned revision.
