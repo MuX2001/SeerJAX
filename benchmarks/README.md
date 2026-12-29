@@ -1,23 +1,24 @@
-# OpenSeer 6v6 性能对比
+# 训练速度与策略排名
 
-[English](#english) · [训练数据](training.csv) · [引擎分项数据](throughput.csv) · [一致性验证](fidelity.md) · [历史 6v6 对照](historical.md) · [受限 1v1 与多后端](scaling.md)
+[English](#english) · [6v6 训练](#6v6-自博弈训练) · [三后端训练](#1v1-三后端训练) · [策略排名](#策略联赛) · [6v6 单步](#受限-6v6-单步延迟) · [一致性](fidelity.md) · [历史对照](historical.md)
 
-## 端到端自博弈训练
+## 6v6 自博弈训练
 
-**在四档实测并行规模中，原版在 128、1,024 和 4,096 路领先。到 8,192 路时，移植版达到 280,783 步/秒，为同批量较快原生配置的 1.30 倍。** 本次用同一套 JAX MLP 和 PPO，比较 [SeerJAX 完整图鉴移植版](https://github.com/MuX2001/SeerJAX/tree/84458a5da25d3a944bfedbb0c1c829f485f88b2a/seerjax/full) 和 [OpenSeer 1.3.16 原生 C++ 对战环境](https://github.com/hmty-CHEN/OpenSeer/tree/9417bbcae01e0ecd09f126341796a0c12c3705bf/engine)。两边都用同一张 GPU 运行策略和优化器。上游独立训练器未参与本次实验。
+[SeerJAX](https://github.com/MuX2001/SeerJAX/tree/84458a5da25d3a944bfedbb0c1c829f485f88b2a/seerjax/full) 与 [OpenSeer 1.3.16](https://github.com/hmty-CHEN/OpenSeer/tree/9417bbcae01e0ecd09f126341796a0c12c3705bf/engine) 共用 JAX PPO。每场对局推进一次计一个联合步，补位另计一步。倍率以同批量下更快的原生配置为基准。
 
-![完整规则下两种训练流程的吞吐，显示不同并行局数与两档 CPU 线程配置](figures/throughput.svg)
+![6v6 PPO 联合步/秒](figures/throughput.svg)
 
-每场对局向前推进一次计一个联合步，双方合计一步，强制补位另计一步。下表单位为**联合步/秒**。末列用两档原生配置中总吞吐较高的一档作分母。数值大于 1 表示 GPU 移植版较快。
-
-| 并行局数 | SeerJAX GPU | 原生 8 线程 | 原生 16 线程 | SeerJAX ÷ 较快原生 |
+| 并行局数 | SeerJAX 步/秒 | OpenSeer 8 线程 | OpenSeer 16 线程 | 倍率 |
 | ---: | ---: | ---: | ---: | ---: |
 | 128 | 6,282 | 44,928 | 44,379 | 0.140× |
 | 1,024 | 45,793 | 158,670 | 162,367 | 0.282× |
 | 4,096 | 166,302 | 243,189 | 255,236 | 0.652× |
 | 8,192 | 280,783 | 209,106 | 216,735 | 1.296× |
 
-**同批量与各自最高吞吐**　8,192 路的三个种子下，移植版均领先。原版在本次四档中的最好成绩出现在 4,096 路，16 线程达到 255,236 步/秒。将移植版 8,192 路与原版 4,096 路各自的最高实测吞吐相比，比例为 **1.10×**。这两个批量每次更新使用的样本量不同。四个测量点也无法确定领先方向改变的确切位置。
+8,192 路时 SeerJAX 领先 **29.6%**，其余三档由 OpenSeer 领先。各自最高吞吐为 280,783 和 255,236 步/秒，相差 **10.0%**。[训练数据](training.csv)
+
+<details>
+<summary>计时范围、配置与一致性检查</summary>
 
 **测量范围**　从双方可见信息生成模型输入，实时为两个席位采样动作，执行对战判定、终局奖励、重开、优势估计和 PPO 参数更新。终局后每个并行位置轮换到初态池的下一场，保留刚结束的奖励和终局标志。两边都从已生成的 6v6 开局开始，计时不包含图鉴读取、组队、禁选、开局池生成、首次编译、预热和事后核对。
 
@@ -35,6 +36,44 @@
 **实现差别**　原生环境用 C++ 在 CPU 上生成双方的观测，再由主机提取输入，上传到 GPU 选招并取回动作。移植版将规则、可见信息提取和策略计算放在 GPU 上，编译器可以省去未使用的观测字段。两边给策略的特征相同，生成和传输这些特征的成本不同。下方另列逐步生成完整观测时的吞吐。
 
 [训练 CSV](training.csv) 每行对应一个并行规模、种子和系统。`steps_per_window` 为单窗联合步数，`window_1_ns` 至 `window_5_ns` 为计时窗口的实际耗时（纳秒）。`decisions` 和 `games` 分别统计有效席位决策与结束的对局，两项差异计数以 GPU 版同窗口结果为基准。表内没有预热数据。8,192 路单独启动进程，先编译样本打包操作再分配实测数据，以降低编译期间的显存峰值。
+
+</details>
+
+## 1v1 三后端训练
+
+| 后端 | 训练步/秒 | 初始得分率 | 最终得分率 |
+| --- | ---: | ---: | ---: |
+| SeerJAX | 9,899,623 | 60.91% | 81.88% |
+| SeerCUDA | 9,879,810 | 60.91% | 81.89% |
+| SeerTriton | 10,296,636 | 60.91% | 81.88% |
+
+[固定 1v1](../extras/duel/README.md) · 梅赫维特对云盈，双方各有两个技能和跳过。SeerJAX 用纯 JAX 结算，SeerCUDA 和 SeerTriton 分别通过 XLA FFI 执行 CUDA C++ 和 Triton 内核。三组共用同一套 JAX PPO。
+
+- **训练**　RTX 5060 Ti，512 局 × 64 步 × 64 轮。每轮打乱样本，分两遍更新，共 1,024 次参数更新。每个种子从相同权重开始，对手按固定分布出招。
+- **计时**　六个种子轮换全部六种执行顺序，各后端独立进程串行运行。预热六轮后恢复初态，每四轮同步计时。吞吐为总步数除以总训练秒数，含策略采样、对战、重开、优势估计和更新，排除编译与评测。
+- **评测**　训练前后各用相同的 2,048 个独立场景换边，每个后端每次共 24,576 局。得分率为（胜局 + 平局 × 0.5）÷ 总局数。
+- **波动**　按种子配对重采样 20,000 次，吞吐比中位数的 95% 区间均含 1。最后一组 JAX 进程出现一次 XLA 设备计时告警，表中保留全部结果，采用同步墙钟计时。
+
+[六组训练与胜平负](duel.csv) · [预置动作下的模拟吞吐](scaling.md)
+
+## 策略联赛
+
+![6v6 策略得分率](figures/rankings.svg)
+
+9 种算法 × 5 种模型，使用 OpenSeer 竞技 6v6 规则和同一对阵容仓库。各组独立训练至验证奖励趋稳，冻结末次通过复核的策略。训练步数随组合而异。
+
+每个策略对阵其余 44 个策略，每对使用 64 个种子交换席位，共 990 对、126,720 局。图中每格为 5,632 局的得分率，胜计 1 分、平计 0.5 分、负计 0 分。粗体为每列最高分。
+
+[完整排名、胜平负与训练步数](rankings.csv)
+
+## 受限 6v6 单步延迟
+
+| 每批 1,024 局 | SeerJAX | SeerCUDA | SeerTriton |
+| --- | ---: | ---: | ---: |
+| 32 局换人 | 3.818 ms | 2.819 ms | 50.705 ms |
+| 全部换人 | 5.035 ms | 3.049 ms | 52.699 ms |
+
+2026 年 12 月 29 日，[受限规则](../extras/openseer/README.md)，27 种精灵、134 套配装。两组均有 32 局触发换入自动出招。每批按原序执行合法性检查和一步结算，包含同步，不含策略推理和更新。每组取三个进程各 15 轮的耗时中位数，再取三个进程的中位数。
 
 ## 对战与观测分项
 
@@ -72,10 +111,12 @@
 
 ## English
 
-**Native OpenSeer led at 128, 1,024 and 4,096 concurrent battles. At 8,192, the GPU port achieved 280,783 joint steps/s versus 216,735 for the faster native configuration, a 1.30× ratio at that batch size.** Comparing the best measured rates across the four batch sizes yields **1.10×**, with native OpenSeer peaking at 255,236 steps/s at 4,096 battles. The table under *端到端自博弈训练* reports joint battle steps per second, ordered by batch size, SeerJAX GPU, native CPU with 8 threads, native CPU with 16 threads and the GPU rate divided by the higher native rate. Both environments used the same JAX MLP and PPO optimizer on one RTX 5060 Ti with an i5-12600KF under WSL2.
+**6v6 training** · Both engines used the same JAX PPO trainer on one RTX 5060 Ti and an i5-12600KF. OpenSeer 1.3.16 led at 128, 1,024 and 4,096 battles. At 8,192, SeerJAX reached 280,783 joint steps/s versus 216,735 on 16 threads. The best measured rates differed by 10% at different batch sizes.
 
-Both paths used OpenSeer 1.3.16 at `9417bbca` with full battle rules. Starting lineups, player sides, random streams and initial parameters were paired. Both seats sampled legal actions during play. Each iteration collected 64 steps per lane and performed two full-batch PPO updates. For each system and seed (42, 7, 97), two warm-up iterations preceded five timed ones. Throughput pools all 15 windows. Each pipeline completed 12,902,400 timed joint steps. Both native configurations matched the port on every sampled action and terminal flag, with zero illegal actions.
+Timing includes inference, CPU–GPU transfers, battle resolution, resets to prebuilt openings, advantage estimation and PPO updates. It excludes team building, drafting, compilation and warm-up. All three systems matched on actions and terminal flags over 12,902,400 timed joint steps each. [Training data](training.csv) · [Simulation data](throughput.csv) · [Port validation](fidelity.md#english)
 
-Timing includes seat observations, inference, simulation, terminal rewards, resets, advantage estimation and optimization. At 8,192 battles the sample packing operation was compiled before allocating the rollout to reduce peak memory during compilation. The native path includes CPU feature extraction and transfers to and from the GPU. The port keeps the loop on the GPU. Finished lanes cycle through prebuilt 6v6 openings. Team construction, draft, opening generation, compilation, warm-up and validation are excluded. These results measure a particular training setup, with no claim about policy strength or the upstream project's own trainer.
+**1v1 training** · The three GPU backends used the same JAX PPO trainer against a fixed opponent. Each of six seeds ran 64 iterations of 512 duels × 64 steps. Rates pool the timed steps and wall time across seeds. Paired 95% bootstrap intervals for median throughput ratios all include 1. The last JAX process logged an XLA device timer warning. All synchronized wall times are included. [Training and scores](duel.csv)
 
-The two engine-only tables replay identical legal actions for eight steps, with and without full two-seat observations. Native multithreaded C++ led at every tested batch size in these two workloads. Their ratios use the GPU as denominator. [Training data](training.csv) · [Engine data](throughput.csv) · [Port validation](fidelity.md#english) · [Historical comparisons](historical.md#english-summary) · [Specialized 1v1](scaling.md#english-summary)
+**6v6 standings** · Each of 45 frozen policies faced the other 44 on both sides of 64 seeds per opponent. A win earns one point, a draw half a point and a loss zero. Each cell gives points as a percentage of 5,632 games. Training budgets varied. [Standings and training steps](rankings.csv)
+
+**6v6 step latency** · The two rows [in the latency table](#受限-6v6-单步延迟) cover 32 and 1,024 switches per batch of 1,024 games. Both trigger 32 automatic moves. The restricted rule set covers 27 species. Timing includes action validation and a single transition. [Historical results](historical.md#english-summary) · [1v1 simulation](scaling.md#english-summary)

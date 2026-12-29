@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="495" viewBox="0 0 1000 495">
+<title>6v6 · Final policy scores (%)</title>
+<rect width="1000" height="495" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="20" y="34" fill="#405975" font-size="20" font-weight="500" text-anchor="start">Score (%)</text>
+<text x="251" y="34" fill="#142C46" font-size="20" font-weight="600" text-anchor="middle">GNN</text>
+<text x="413" y="34" fill="#142C46" font-size="20" font-weight="600" text-anchor="middle">Transformer</text>
+<text x="575" y="34" fill="#142C46" font-size="20" font-weight="600" text-anchor="middle">MLP</text>
+<text x="737" y="34" fill="#142C46" font-size="20" font-weight="600" text-anchor="middle">Mamba 2</text>
+<text x="899" y="34" fill="#142C46" font-size="20" font-weight="600" text-anchor="middle">Gated DeltaNet</text>
+<text x="20" y="79" fill="#142C46" font-size="21" font-weight="600" text-anchor="start">Belief-PPO</text>
+<rect x="172" y="50" width="158" height="44" rx="3" fill="#1645AA"/>
+<text x="251" y="80" fill="#FFFFFF" font-size="23" font-weight="700" text-anchor="middle">90.36</text>
+<rect x="334" y="50" width="158" height="44" rx="3" fill="#3062B6"/>
+<text x="413" y="80" fill="#FFFFFF" font-size="23" font-weight="500" text-anchor="middle">81.14</text>
+<rect x="496" y="50" width="158" height="44" rx="3" fill="#A2C9F8"/>
+<text x="575" y="80" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">70.23</text>
+<rect x="658" y="50" width="158" height="44" rx="3" fill="#93BCEF"/>
+<text x="737" y="80" fill="#0B213E" font-size="23" font-weight="700" text-anchor="middle">71.32</text>
+<rect x="820" y="50" width="158" height="44" rx="3" fill="#B1D2FA"/>
+<text x="899" y="80" fill="#0B213E" font-size="23" font-weight="700" text-anchor="middle">67.04</text>
+<text x="20" y="127" fill="#142C46" font-size="21" font-weight="600" text-anchor="start">PPO</text>
+<rect x="172" y="98" width="158" height="44" rx="3" fill="#2152B0"/>
+<text x="251" y="128" fill="#FFFFFF" font-size="23" font-weight="500" text-anchor="middle">86.11</text>
+<rect x="334" y="98" width="158" height="44" rx="3" fill="#1A4AAD"/>
+<text x="413" y="128" fill="#FFFFFF" font-size="23" font-weight="700" text-anchor="middle">88.63</text>
+<rect x="496" y="98" width="158" height="44" rx="3" fill="#295AB3"/>
+<text x="575" y="128" fill="#FFFFFF" font-size="23" font-weight="700" text-anchor="middle">83.56</text>
+<rect x="658" y="98" width="158" height="44" rx="3" fill="#B0D2FA"/>
+<text x="737" y="128" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">67.19</text>
+<rect x="820" y="98" width="158" height="44" rx="3" fill="#C4DDFB"/>
+<text x="899" y="128" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">62.04</text>
+<text x="20" y="175" fill="#142C46" font-size="21" font-weight="600" text-anchor="start">PQN</text>
+<rect x="172" y="146" width="158" height="44" rx="3" fill="#3062B6"/>
+<text x="251" y="176" fill="#FFFFFF" font-size="23" font-weight="500" text-anchor="middle">81.18</text>
+<rect x="334" y="146" width="158" height="44" rx="3" fill="#3466B7"/>
+<text x="413" y="176" fill="#FFFFFF" font-size="23" font-weight="500" text-anchor="middle">79.78</text>
+<rect x="496" y="146" width="158" height="44" rx="3" fill="#D6E7FB"/>
+<text x="575" y="176" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">57.61</text>
+<rect x="658" y="146" width="158" height="44" rx="3" fill="#C0DBFB"/>
+<text x="737" y="176" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">63.21</text>
+<rect x="820" y="146" width="158" height="44" rx="3" fill="#F4F5F8"/>
+<text x="899" y="176" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">48.71</text>
+<text x="20" y="223" fill="#142C46" font-size="21" font-weight="600" text-anchor="start">PSRO</text>
+<rect x="172" y="194" width="158" height="44" rx="3" fill="#AACFFA"/>
+<text x="251" y="224" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">68.71</text>
+<rect x="334" y="194" width="158" height="44" rx="3" fill="#376AB8"/>
+<text x="413" y="224" fill="#FFFFFF" font-size="23" font-weight="500" text-anchor="middle">78.53</text>
+<rect x="496" y="194" width="158" height="44" rx="3" fill="#BBD8FB"/>
+<text x="575" y="224" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">64.39</text>
+<rect x="658" y="194" width="158" height="44" rx="3" fill="#CEE2FB"/>
+<text x="737" y="224" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">59.61</text>
+<rect x="820" y="194" width="158" height="44" rx="3" fill="#F3E2D5"/>
+<text x="899" y="224" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">36.60</text>
+<text x="20" y="271" fill="#142C46" font-size="21" font-weight="600" text-anchor="start">SPO</text>
+<rect x="172" y="242" width="158" height="44" rx="3" fill="#C9E0FB"/>
+<text x="251" y="272" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">60.78</text>
+<rect x="334" y="242" width="158" height="44" rx="3" fill="#A4CBF9"/>
+<text x="413" y="272" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">70.07</text>
+<rect x="496" y="242" width="158" height="44" rx="3" fill="#99C1F3"/>
+<text x="575" y="272" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">70.92</text>
+<rect x="658" y="242" width="158" height="44" rx="3" fill="#CBE1FB"/>
+<text x="737" y="272" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">60.32</text>
+<rect x="820" y="242" width="158" height="44" rx="3" fill="#F4EEEA"/>
+<text x="899" y="272" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">43.94</text>
+<text x="20" y="319" fill="#142C46" font-size="21" font-weight="600" text-anchor="start">A2C</text>
+<rect x="172" y="290" width="158" height="44" rx="3" fill="#F4F1F0"/>
+<text x="251" y="320" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">45.89</text>
+<rect x="334" y="290" width="158" height="44" rx="3" fill="#F4E7DE"/>
+<text x="413" y="320" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">39.60</text>
+<rect x="496" y="290" width="158" height="44" rx="3" fill="#F4E8DF"/>
+<text x="575" y="320" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">39.94</text>
+<rect x="658" y="290" width="158" height="44" rx="3" fill="#F4F0EF"/>
+<text x="737" y="320" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">45.60</text>
+<rect x="820" y="290" width="158" height="44" rx="3" fill="#F4EEEA"/>
+<text x="899" y="320" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">43.87</text>
+<text x="20" y="367" fill="#142C46" font-size="21" font-weight="600" text-anchor="start">Belief-PUCT</text>
+<rect x="172" y="338" width="158" height="44" rx="3" fill="#F4E9E1"/>
+<text x="251" y="368" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">40.73</text>
+<rect x="334" y="338" width="158" height="44" rx="3" fill="#F2B27A"/>
+<text x="413" y="368" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">5.07</text>
+<rect x="496" y="338" width="158" height="44" rx="3" fill="#F3C49B"/>
+<text x="575" y="368" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">16.71</text>
+<rect x="658" y="338" width="158" height="44" rx="3" fill="#F4F2F2"/>
+<text x="737" y="368" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">46.61</text>
+<rect x="820" y="338" width="158" height="44" rx="3" fill="#F3D5BC"/>
+<text x="899" y="368" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">27.93</text>
+<text x="20" y="415" fill="#142C46" font-size="21" font-weight="600" text-anchor="start">RNaD</text>
+<rect x="172" y="386" width="158" height="44" rx="3" fill="#F3C59E"/>
+<text x="251" y="416" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">17.63</text>
+<rect x="334" y="386" width="158" height="44" rx="3" fill="#F3CEAF"/>
+<text x="413" y="416" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">23.60</text>
+<rect x="496" y="386" width="158" height="44" rx="3" fill="#F2BD8F"/>
+<text x="575" y="416" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">12.33</text>
+<rect x="658" y="386" width="158" height="44" rx="3" fill="#F3CCAA"/>
+<text x="737" y="416" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">21.83</text>
+<rect x="820" y="386" width="158" height="44" rx="3" fill="#F3CAA8"/>
+<text x="899" y="416" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">20.90</text>
+<text x="20" y="463" fill="#142C46" font-size="21" font-weight="600" text-anchor="start">Deep CFR</text>
+<rect x="172" y="434" width="158" height="44" rx="3" fill="#F3C69F"/>
+<text x="251" y="464" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">18.02</text>
+<rect x="334" y="434" width="158" height="44" rx="3" fill="#F3C69F"/>
+<text x="413" y="464" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">18.07</text>
+<rect x="496" y="434" width="158" height="44" rx="3" fill="#F3C49D"/>
+<text x="575" y="464" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">17.08</text>
+<rect x="658" y="434" width="158" height="44" rx="3" fill="#F3C8A3"/>
+<text x="737" y="464" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">19.25</text>
+<rect x="820" y="434" width="158" height="44" rx="3" fill="#F3C59D"/>
+<text x="899" y="464" fill="#0B213E" font-size="23" font-weight="500" text-anchor="middle">17.38</text>
+</g>
+</svg>

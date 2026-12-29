@@ -1,51 +1,68 @@
 <h1 align="center">SeerJAX</h1>
 
 > [!WARNING]
-> **Disclaimer and project scope**
+> **Disclaimer** SeerJAX is an unofficial, noncommercial offline research project independent of the game's publisher and operators. **We do not support using deep learning, reinforcement learning or automated decisions in public online PvP.**
 >
-> SeerJAX is an unofficial, noncommercial simulator for offline research on battle mechanics and high-performance computing. It is independent of the game's publisher and operators.
->
-> **We do not support using deep learning, reinforcement learning or automated decision-making to participate in public online PvP matches.** Please respect fair play and other players.
->
-> This release provides the offline engine and its interfaces. It excludes agent training code, model implementations, pretrained weights, policy evaluation tools, and interfaces for connecting to or testing against live matches. The included tests check offline engine behavior.
-
-<p align="center">
-  <strong>A JAX framework for training Seer PvP agents through self-play</strong> · Public offline engine
-</p>
+> This release includes the offline engine and extension interfaces. It excludes training code, model implementations, weights, policy evaluation tools and interfaces for connecting to or testing against live matches.
 
 <p align="center">
   <a href="README.md">简体中文</a> · <strong>English</strong> &nbsp;|&nbsp;
   <a href="#quick-start">Quick start</a> ·
-  <a href="docs/data.md#english-quick-guide">6v6 data</a> ·
-  <a href="docs/api.md#english-quick-guide">Battle API</a> ·
-  <a href="#performance">Performance</a>
+  <a href="#training-speed">Training speed</a> ·
+  <a href="#policy-rankings">Policy rankings</a> ·
+  <a href="docs/data.md#english-quick-guide">Data</a> ·
+  <a href="docs/api.md#english-quick-guide">API</a>
 </p>
 
-SeerJAX simulates Seer battles in parallel with JAX on NVIDIA GPUs. Team selection, drafting, turn resolution and automatic resets run on the GPU. Each battle has an independent seed, phase and terminal state. All battles in a batch share compiled rule tables.
+SeerJAX is a JAX battle engine for self-play in Seer. It runs team selection, drafting, turn resolution and resets in parallel on NVIDIA GPUs. Scenarios range from fixed 2v2 teams to 6v6 battles with the full catalog.
 
-[![SeerJAX architecture showing battle data, rule modeling, parallel self-play and PPO training on the GPU](architecture.png)](architecture.png)
+## Training speed
 
-*The diagram shows the full research workflow. This release includes the offline engine and extension interfaces. Self-play training and policy updates appear here for context.*
+### 6v6 · SeerJAX vs. OpenSeer
 
-<p align="center">
-  <strong>6v6 self-play training · Full OpenSeer rules</strong><br>
-  8,192 battles · SeerJAX GPU <strong>280,783 steps/s</strong> · OpenSeer CPU (16 threads) <strong>216,735 steps/s</strong>
-</p>
+With the same JAX PPO trainer and 8,192 parallel battles, SeerJAX reached **280,783 steps/s**, **1.30×** the rate of OpenSeer on 16 threads.
 
-<p align="center">
-  <a href="architecture.png">Full size</a> ·
-  <a href="docs/stack.html">Interactive diagram (open in a local clone, Chinese)</a> ·
-  <a href="#performance">Training throughput</a> ·
-  <a href="extras/README.md">CUDA C++ and Triton</a>
-</p>
+![6v6 PPO training throughput. OpenSeer leads at 128 to 4,096 battles and SeerJAX leads at 8,192.](benchmarks/figures/throughput.svg)
 
-Both environments used the same JAX MLP and PPO optimizer on an RTX 5060 Ti. Native OpenSeer led at 128, 1,024 and 4,096 battles. At 8,192 the port delivered **1.30×** the throughput of the faster native configuration at that batch size. Comparing each system’s best measured batch size gives **1.10×**. [Results and measurement details](benchmarks/README.md#english)
+RTX 5060 Ti · i5-12600KF · [Methods and results](benchmarks/README.md#english) · [Port validation](benchmarks/fidelity.md#english)
+
+### 1v1 · GPU backends
+
+All three engines used JAX PPO with 512 parallel duels and six seeds. Each seed trained for 2,097,152 steps and played 4,096 games against a fixed opponent, alternating sides.
+
+| Engine | Training steps/s | Initial score | Final score |
+| --- | ---: | ---: | ---: |
+| SeerJAX | 9,899,623 | 60.91% | 81.88% |
+| SeerCUDA | 9,879,810 | 60.91% | 81.89% |
+| SeerTriton | 10,296,636 | 60.91% | 81.88% |
+
+[Per-seed results](benchmarks/duel.csv) · [Restricted 6v6 step latency](benchmarks/README.md#受限-6v6-单步延迟) · [1v1 simulation throughput](benchmarks/scaling.md#english-summary) · [CUDA and Triton sources](extras/README.md)
+
+<details>
+<summary>Historical results · seerjax-v1 vs. OpenSeer and Fight Lab</summary>
+
+| 6v6 training | Battles | seerjax-v1 steps/s | Baseline steps/s | Ratio |
+| --- | ---: | ---: | ---: | ---: |
+| OpenSeer · MLP | 128 | 109,661 | 40,352 | 2.72× |
+| OpenSeer · MLP | 4,096 | 1,121,701 | 301,538 | 3.72× |
+| Fight Lab · MLP | 128 | 160,505 | 3,935 | 40.79× |
+| Fight Lab · Transformer | 128 | 5,399 | 2,002 | 2.70× |
+
+The earlier engine and the baselines used different rules and observations. [Historical results](benchmarks/historical.md#english-summary)
+
+</details>
+
+## Policy rankings
+
+The 45 final policies played 126,720 games in a 6v6 round robin. **Belief-PPO + GNN** took first place with 5,036 wins, 106 draws and 490 losses, scoring **90.36%**.
+
+![Final 6v6 policy scores for nine algorithms and five models](benchmarks/figures/rankings.svg)
+
+Training budgets varied. Each policy played 5,632 games. A win earns 1 point, a draw 0.5 and a loss 0. Bold marks the best score in each column. [Standings and training steps](benchmarks/rankings.csv) · [Format](benchmarks/README.md#english)
 
 ## Quick start
 
-Start with the **bundled 2v2 teams**. No account or additional data is required.
-
-Use Linux x86-64 or WSL2, Python 3.12, uv and an NVIDIA driver supporting CUDA 13. Run these commands from the repository root. Set `UV_PROJECT_ENVIRONMENT` in advance to reuse an existing external project environment.
+Use Linux or WSL2, Python 3.12, uv and a driver supporting CUDA 13. The bundled 2v2 teams require no account or external data.
 
 ```bash
 export UV_PROJECT_ENVIRONMENT="${UV_PROJECT_ENVIRONMENT:-$HOME/workspace/envs/venv/seer-jax}"
@@ -56,11 +73,18 @@ python -m examples.battle
 python -m examples.batched_env
 ```
 
-The first example submits one legal action per side and prints the round, rewards and terminal flag. The second advances eight games in parallel and keeps the last six turns of public history. JAX compiles CUDA code on the first run.
+The first example advances one step. The second runs eight battles in parallel. Run `python -m pytest -q` to check the engine.
 
-## Scenarios and interfaces
+## Architecture
 
-The OpenSeer 6v6 port uses the [full catalog and equipment tables](docs/data.md#english-quick-guide). Each side chooses 6 to 12 builds from its roster and selects a team outfit. The two sides then [ban opposing picks and privately select a lead and reserves](seerjax/engine/bp.py). Generate the rule tables offline before the first game.
+[![SeerJAX architecture](architecture.png)](architecture.png)
+
+<p align="center">
+  <a href="docs/stack.html">Interactive diagram (open locally, Chinese)</a> ·
+  <a href="seerjax/battle.py">Single battle</a> ·
+  <a href="seerjax/env.py">Batched environment</a> ·
+  <a href="seerjax/interfaces.py">Extension interfaces</a>
+</p>
 
 | Scenario | Entry point | Inputs |
 | --- | --- | --- |
@@ -68,42 +92,7 @@ The OpenSeer 6v6 port uses the [full catalog and equipment tables](docs/data.md#
 | Preset teams, 6v6 | `rules.PVP_6V6` | Pinned native snapshots |
 | Team selection and draft, 6v6 | `rules.PVP_6V6` with `engine=rules.OPENSEER` | Full external catalog and rule graph |
 
-See the [data guide](docs/data.md) for setup and validation. The [single-game API](seerjax/battle.py) exposes seat observations, legal actions, transitions and restarts. The [batch API](seerjax/env.py) automatically restarts finished games while retaining their terminal transitions. [Extension protocols](seerjax/interfaces.py) specify types for external components. The [custom rule pack test](tests/test_engine.py) shows how to create a small scenario.
-
-Run `python -m pytest -q` on CUDA. Tests requiring optional snapshots are skipped when those inputs are absent. The engine requires an NVIDIA GPU.
-
-## Optional GPU implementations
-
-[CUDA C++ and Triton sources](extras/README.md) cover fixed 1v1 battles and a subset of 6v6 rule graphs. A JAX FFI binding is included for 1v1. For full-catalog play, use `rules.OPENSEER` with the [JAX CUDA port](seerjax/full/).
-
-## Performance
-
-### Full OpenSeer rules · 6v6 training
-
-![End-to-end PPO throughput of the GPU port and native CPU environment at different batch sizes](benchmarks/figures/throughput.svg)
-
-The comparison uses OpenSeer 1.3.16 (`9417bbca`). Both pipelines sample actions during each game, advance battles, restart finished games from a shared pool of prebuilt openings and update the same type of policy. Native OpenSeer uses 8 or 16 CPU threads on an i5-12600KF and transfers data to and from the GPU. The port keeps the training loop on the GPU. Timing excludes drafting, opening generation, compilation and warm-up.
-
-[Training and engine results](benchmarks/README.md#english) · [Per-seed data](benchmarks/training.csv) · [Port validation](benchmarks/fidelity.md#english) · [Specialized 1v1 GPU implementations](benchmarks/scaling.md#english-summary)
-
-### Historical training results · `seerjax-v1`
-
-Before the full port, the original SeerJAX engine delivered **2.72×** and **3.72×** the throughput of the native OpenSeer environment connected to JAX PPO at 128 and 4,096 parallel battles. Those systems differed in rules, observations and reset behavior. The [historical results](benchmarks/historical.md#english-summary) also include standalone simulation and Fight Lab comparisons.
-
-Both Fight Lab comparisons used **128 parallel battles** on December 29, 2026. Within each comparison the two systems shared the pet pool, initial lineups and battle seeds.
-
-| Comparison | SeerJAX (steps/s) | Fight Lab (steps/s) | Throughput ratio |
-| --- | ---: | ---: | ---: |
-| Same JAX MLP and PPO, 16 species and 102 builds | 160,505 | 3,935 | **40.79×** |
-| Equal-sized Transformers, 21 species and 116 builds | 5,399 | 2,002 | **2.70×** |
-
-The first comparison used the same GPU-based JAX policy and PPO updates for both engines. The second compared JAX PPO with Fight Lab’s native PyTorch PPO, each using a BF16 Transformer with 966,018 parameters. In both cases Fight Lab ran battles on the CPU in eight Node.js processes. Timing included communication and device transfers.
-
-The machine ran WSL2 with one RTX 5060 Ti and an i5-12600KF. Each iteration sampled 128 battles × 64 steps and ran two PPO epochs. Each window covered four iterations and ended with a GPU synchronization. After compilation and three warm-up windows, 31 consecutive timed windows yielded **1,015,808 steps**.
-
-One step advances one battle for both players. Throughput is total steps divided by elapsed time, including team selection, resets, action sampling, simulation, advantage estimation and parameter updates. Rules, observations and battle trajectories differed between systems. These figures measure the training systems as a whole. They cannot establish standalone engine speed, OpenSeer port performance or policy strength. Reproducing them requires training code outside this release.
-
-[Report an issue](https://github.com/MuX2001/SeerJAX/issues)
+Full 6v6 supports [bans, private leads and reserves](seerjax/engine/bp.py). See the [rule pack example](tests/test_engine.py) for custom scenarios. Separate [CUDA C++ and Triton implementations](extras/README.md) cover a fixed duel and a subset of 6v6 rules.
 
 ## Acknowledgments
 

@@ -1,14 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1148" viewBox="0 0 1180 1148">
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1044" viewBox="0 104 1180 1044">
 <title>Fixed 1v1 throughput by batch size, independent repeat on 29 December 2026</title>
 <desc>Both axes use log scales. The upper panel advances one step per call and the lower panel advances 64 steps with preloaded actions. The CPU leads at batch one. All three specialized GPU implementations lead at batch 16,384. Results apply only to this historical duel.</desc>
 <rect width="1180" height="1148" fill="#FFFFFF"/>
 <g font-family="Arial, Helvetica, sans-serif">
-<text x="32.00" y="46.00" text-anchor="start" font-size="36" font-weight="700" fill="#10243B">Fixed 1v1 throughput by batch size</text>
-<text x="1146.00" y="44.00" text-anchor="end" font-size="18" font-weight="700" fill="#405774">29 DEC 2026    /    REPEAT RUN</text>
-<text x="34.00" y="81.00" text-anchor="start" font-size="22" font-weight="400" fill="#405774">Preloaded actions   ·   Intel Core i5-12600KF   /   NVIDIA GeForce RTX 5060 Ti   ·   WSL2</text>
-<line x1="34.00" y1="104.00" x2="1146.00" y2="104.00" stroke="#D6E1EA" stroke-width="2"/>
-<text x="34.00" y="146.00" text-anchor="start" font-size="26" font-weight="700" fill="#10243B">T = 1     /     Single step</text>
-<text x="1146.00" y="145.00" text-anchor="end" font-size="21" font-weight="400" fill="#405774">Million joint steps per second</text>
+<text x="34.00" y="146.00" text-anchor="start" font-size="26" font-weight="700" fill="#10243B">1 step</text>
+<text x="1146.00" y="145.00" text-anchor="end" font-size="21" font-weight="400" fill="#405774">Million steps/s</text>
 <rect x="106" y="174" width="825.0" height="381" fill="#F7FAFC"/>
 <line x1="106.00" y1="510.62" x2="931.00" y2="510.62" stroke="#D6E1EA" stroke-width="1"/>
 <text x="90.00" y="517.62" text-anchor="end" font-size="20" font-weight="400" fill="#405774">0.01</text>
@@ -81,7 +77,7 @@
 <circle cx="853.17" cy="322.70" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
 <circle cx="876.00" cy="313.20" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
 <circle cx="931.00" cy="295.63" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
-<text x="977.00" y="302.63" text-anchor="start" font-size="21" font-weight="700" fill="#2654C9">Pure JAX</text>
+<text x="977.00" y="302.63" text-anchor="start" font-size="21" font-weight="700" fill="#2654C9">SeerJAX</text>
 <path d="M106.00 471.64 L216.00 432.12 L271.00 425.32 L303.17 412.53 L326.00 396.33 L381.00 383.57 L436.00 371.27 L491.00 340.91 L546.00 331.08 L601.00 316.44 L633.17 290.05 L656.00 287.58 L711.00 266.81 L766.00 263.10 L821.00 232.60 L853.17 232.88 L876.00 212.74 L931.00 206.94" stroke="#00765F" stroke-width="3.6" stroke-linejoin="round" fill="none"/>
 <path d="M931.00 206.94 L954.0 194.94 H968" fill="none" stroke="#00765F" stroke-width="1.8"/>
 <circle cx="106.00" cy="471.64" r="5.5" fill="#00765F"/>
@@ -102,7 +98,7 @@
 <circle cx="853.17" cy="232.88" r="5.5" fill="#00765F"/>
 <circle cx="876.00" cy="212.74" r="5.5" fill="#00765F"/>
 <circle cx="931.00" cy="206.94" r="5.5" fill="#00765F"/>
-<text x="977.00" y="201.94" text-anchor="start" font-size="21" font-weight="700" fill="#00765F">CUDA</text>
+<text x="977.00" y="201.94" text-anchor="start" font-size="21" font-weight="700" fill="#00765F">SeerCUDA</text>
 <path d="M106.00 483.54 L216.00 443.80 L271.00 436.73 L303.17 427.94 L326.00 406.71 L381.00 388.65 L436.00 384.32 L491.00 359.01 L546.00 335.45 L601.00 318.70 L633.17 307.04 L656.00 303.22 L711.00 284.72 L766.00 270.10 L821.00 251.67 L853.17 240.10 L876.00 227.40 L931.00 214.52" stroke="#BD490D" stroke-width="3.6" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
 <path d="M931.00 214.52 L954.0 230.52 H968" fill="none" stroke="#BD490D" stroke-width="1.8"/>
 <path d="M106.00 477.54 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
@@ -123,12 +119,9 @@
 <path d="M853.17 234.10 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
 <path d="M876.00 221.40 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
 <path d="M931.00 208.52 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
-<text x="977.00" y="237.52" text-anchor="start" font-size="21" font-weight="700" fill="#BD490D">Triton</text>
-<line x1="497.00" y1="449.87" x2="526.00" y2="483.87" stroke="#46556E" stroke-width="1.6"/>
-<text x="535.00" y="493.87" text-anchor="start" font-size="20" font-weight="700" fill="#46556E">CPU at B = 128</text>
-<text x="535.00" y="519.87" text-anchor="start" font-size="19" font-weight="400" fill="#405774">16 threads in this run</text>
-<text x="34.00" y="637.00" text-anchor="start" font-size="26" font-weight="700" fill="#10243B">T = 64     /     64 consecutive steps</text>
-<text x="1146.00" y="636.00" text-anchor="end" font-size="21" font-weight="400" fill="#405774">Million joint steps per second</text>
+<text x="977.00" y="237.52" text-anchor="start" font-size="21" font-weight="700" fill="#BD490D">SeerTriton</text>
+<text x="34.00" y="637.00" text-anchor="start" font-size="26" font-weight="700" fill="#10243B">64 steps</text>
+<text x="1146.00" y="636.00" text-anchor="end" font-size="21" font-weight="400" fill="#405774">Million steps/s</text>
 <rect x="106" y="665" width="770.0" height="381" fill="#F7FAFC"/>
 <line x1="106.00" y1="1001.62" x2="876.00" y2="1001.62" stroke="#D6E1EA" stroke-width="1"/>
 <text x="90.00" y="1008.62" text-anchor="end" font-size="20" font-weight="400" fill="#405774">0.1</text>
@@ -195,7 +188,7 @@
 <circle cx="766.00" cy="790.73" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
 <circle cx="821.00" cy="775.56" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
 <circle cx="876.00" cy="759.33" r="4.5" fill="#FFFFFF" stroke="#2654C9" stroke-width="3"/>
-<text x="977.00" y="766.33" text-anchor="start" font-size="21" font-weight="700" fill="#2654C9">Pure JAX</text>
+<text x="977.00" y="766.33" text-anchor="start" font-size="21" font-weight="700" fill="#2654C9">SeerJAX</text>
 <path d="M106.00 923.89 L216.00 894.43 L271.00 879.93 L303.17 864.97 L326.00 856.40 L381.00 841.22 L436.00 821.62 L491.00 807.11 L546.00 791.64 L601.00 765.23 L633.17 753.16 L656.00 742.53 L711.00 730.72 L766.00 707.47 L821.00 693.20 L876.00 682.86" stroke="#00765F" stroke-width="3.6" stroke-linejoin="round" fill="none"/>
 <path d="M876.00 682.86 L899.0 670.86 H968" fill="none" stroke="#00765F" stroke-width="1.8"/>
 <circle cx="106.00" cy="923.89" r="5.5" fill="#00765F"/>
@@ -214,7 +207,7 @@
 <circle cx="766.00" cy="707.47" r="5.5" fill="#00765F"/>
 <circle cx="821.00" cy="693.20" r="5.5" fill="#00765F"/>
 <circle cx="876.00" cy="682.86" r="5.5" fill="#00765F"/>
-<text x="977.00" y="677.86" text-anchor="start" font-size="21" font-weight="700" fill="#00765F">CUDA</text>
+<text x="977.00" y="677.86" text-anchor="start" font-size="21" font-weight="700" fill="#00765F">SeerCUDA</text>
 <path d="M106.00 946.64 L216.00 896.68 L271.00 876.48 L303.17 872.58 L326.00 858.34 L381.00 845.12 L436.00 826.11 L491.00 807.14 L546.00 788.31 L601.00 767.40 L633.17 758.11 L656.00 753.19 L711.00 729.51 L766.00 717.98 L821.00 700.50 L876.00 693.65" stroke="#BD490D" stroke-width="3.6" stroke-linejoin="round" fill="none" stroke-dasharray="9 6"/>
 <path d="M876.00 693.65 L899.0 709.65 H968" fill="none" stroke="#BD490D" stroke-width="1.8"/>
 <path d="M106.00 940.64 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
@@ -233,8 +226,8 @@
 <path d="M766.00 711.98 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
 <path d="M821.00 694.50 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
 <path d="M876.00 687.65 l6 6 -6 6 -6 -6 Z" stroke="#FFFFFF" stroke-width="1" fill="#BD490D"/>
-<text x="977.00" y="716.65" text-anchor="start" font-size="21" font-weight="700" fill="#BD490D">Triton</text>
-<text x="491.00" y="1113.00" text-anchor="middle" font-size="23" font-weight="700" fill="#10243B">Batch size B  ·  concurrent matches</text>
+<text x="977.00" y="716.65" text-anchor="start" font-size="21" font-weight="700" fill="#BD490D">SeerTriton</text>
+<text x="491.00" y="1113.00" text-anchor="middle" font-size="23" font-weight="700" fill="#10243B">Batch size</text>
 <text x="1146.00" y="1113.00" text-anchor="end" font-size="20" font-weight="400" fill="#405774">Log scales</text>
 </g>
 </svg>
