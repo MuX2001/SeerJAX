@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeerJAX · 离线对战引擎架构</title>
+<style>
+* {box-sizing:border-box}
+body {
+  --ink:var(--foreground,#19283b); --sub:var(--muted-foreground,#526279);
+  --paper:var(--background,#fff); --hair:var(--border,#d7e0ea);
+  --line:color-mix(in srgb,var(--sub) 62%,var(--paper));
+  --a:var(--chart-2,#008574); --b:var(--chart-1,#3561c6);
+  --c:var(--chart-3,#7652b3); --test:var(--chart-4,#bd6c08);
+  --radius-local:var(--radius,12px); --space:clamp(20px,4vw,46px);
+  margin:clamp(12px,3vw,38px) auto; width:min(1090px,94%); position:relative; color:var(--ink); background:var(--paper);
+  font:14px/1.45 var(--font-sans,system-ui),"Microsoft YaHei","PingFang SC",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+h1,h2,h3,p {margin:0}
+button {font:inherit; text-align:inherit; color:inherit; background:none; padding:0; cursor:pointer; border:0}
+button:focus-visible {outline:2px solid var(--ring,#3561c6);outline-offset:3px}
+button:hover {background:var(--accent,#edf3fc);color:var(--accent-foreground,#152943)}
+header,.row,.legend,.key,.zone,.tag,.rail,.audit,footer {display:flex;align-items:center}
+header,footer,.zone,.audit {justify-content:space-between}
+header {gap:10px;flex-wrap:wrap;padding:3px 0 15px;border-bottom:1px solid var(--hair)}
+h1 {font-size:clamp(19px,2.7vw,24px);line-height:1.25;font-weight:740;letter-spacing:-.55px}
+h1 span {margin-left:10px;font-size:.72em;font-weight:530;letter-spacing:0}
+.legend,.key,footer {color:var(--sub);font-size:12px}
+.legend {gap:15px}
+.key {gap:6px;white-space:nowrap}
+.dot {display:inline-block;height:9px;width:9px;border-radius:50%;background:var(--a);flex-shrink:0}
+.dot.check {border:1.5px solid var(--test);background:linear-gradient(90deg,var(--test) 50%,transparent 50%)}
+.grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--space)}
+.rail {font-weight:680;gap:7px;padding:15px 0 10px;font-size:14px;justify-content:center}
+.rail svg {width:19px;height:19px;stroke:var(--tone);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.preset {--tone:var(--a)} .rules {--tone:var(--b)} .team {--tone:var(--c)}
+.node,.scenario,.audit {border-radius:var(--radius-local);padding:16px;position:relative}
+.node {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1px solid color-mix(in srgb,var(--tone) 27%,var(--hair));text-align:center;
+  background:color-mix(in srgb,var(--tone) 5%,var(--paper)); gap:3px; min-width:0;
+}
+.node:hover,.scenario:hover,.audit:hover {border-color:var(--tone,var(--line));box-shadow:0 1px 5px #26334e12}
+.node b {font-size:clamp(14px,2.05vw,17px);font-weight:665;line-height:1.25}
+.node small,.scenario small,.audit small {font-size:clamp(11.5px,1.71vw,14px);color:var(--sub);line-height:1.45}
+.node .dot {position:absolute;right:9px;top:9px;height:7px;width:7px}
+.node:where(:hover,:focus-visible) small,.scenario:hover small,.audit:hover small {color:inherit}
+.wire {height:22px;position:relative;display:flex;align-items:center;justify-content:center}
+.arrow {height:100%;position:relative;border-left:1.5px solid var(--line)}
+.arrow:after,.right:after {
+  content:"";position:absolute;height:6px;width:6px;border-bottom:1.5px solid var(--line);
+  border-right:1.5px solid var(--line);transform:rotate(45deg);left:-4.25px;bottom:2px;
+}
+.right {position:absolute;top:50%;left:100%;width:calc(var(--space) + 1px);border-top:1.5px solid var(--line);pointer-events:none}
+.right:after {transform:rotate(-45deg);left:auto;right:2px;bottom:auto;top:-4.25px}
+.merge {height:32px;position:relative}
+.merge .fork {position:absolute;inset:0 calc((100% - 2 * var(--space)) / 6) 50%;border:1.5px solid var(--line);border-top:0;border-radius:0 0 10px 10px}
+.merge .arrow {position:absolute;left:50%}
+.scenario {display:flex;width:100%;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  border:1.5px solid var(--line);background:var(--muted,#f5f7fa)}
+.scenario b {font-size:15px;font-weight:670}
+.scenario small {font-size:13px}
+.scenario .tag {font-size:11px;letter-spacing:.04em;gap:5px;color:var(--sub)}
+.scenario svg {width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+.trunk {height:26px}
+.gpu {--tone:var(--b);border-radius:var(--radius-local);border:1px solid color-mix(in srgb,var(--b) 32%,var(--hair));padding:16px;background:color-mix(in srgb,var(--b) 4%,var(--paper))}
+.zone {gap:6px;flex-wrap:wrap;margin-bottom:14px}
+h2 {font-size:16px;font-weight:690}
+.tag {gap:6px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+.gpu .node {background:var(--paper)}
+.gpu .node:hover {background:var(--accent,#edf3fc);color:var(--accent-foreground,#152943)}
+.feedback {height:35px;position:relative;text-align:center;color:var(--sub);font-size:12px}
+.feedback:before {content:"";position:absolute;inset:0 calc((100% - 2 * var(--space)) / 6) 15px;border:1.5px solid var(--line);border-top:0;border-radius:0 0 10px 10px}
+.feedback:after {content:"";position:absolute;left:calc((100% - 2 * var(--space)) / 6 - 3.1px);top:2px;width:6px;height:6px;border-top:1.5px solid var(--line);border-left:1.5px solid var(--line);transform:rotate(45deg)}
+.feedback span {position:relative;display:inline-block;margin-top:10px;padding:0 10px;background:color-mix(in srgb,var(--b) 4%,var(--paper))}
+.audit {width:100%;border:1px solid var(--hair);margin-top:12px;gap:10px;flex-wrap:wrap}
+.audit .row {gap:9px;font-size:14px}
+.audit small {font-size:12.5px}
+footer {padding:10px 0 2px;gap:12px;flex-wrap:wrap;font-size:11.5px}
+#detail {z-index:3;position:absolute;width:min(380px,98%);background:var(--popover,#fff);color:var(--popover-foreground,#19283b);border-radius:var(--radius-local);border:1px solid var(--hair);padding:18px;box-shadow:0 7px 32px #0f1a3433}
+#detail h3 {font-size:16px;padding-right:27px}
+#detail p {overflow-wrap:anywhere;font-size:14px;margin:9px 0;line-height:1.7}
+#detail code {font:12px/1.6 var(--font-mono,monospace);color:var(--sub);overflow-wrap:anywhere}
+#detail code a {display:block;width:fit-content;color:var(--b);text-underline-offset:3px}
+#detail code a:hover {text-decoration-thickness:2px}
+.node[aria-expanded="true"],.scenario[aria-expanded="true"],.audit[aria-expanded="true"] {outline:2px solid var(--tone,var(--b));outline-offset:2px}
+#close {position:absolute;right:9px;top:9px;font-size:19px;width:30px;height:30px;border-radius:50%;text-align:center}
+.short {display:none}
+@media(max-width:600px){
+  .node {padding:16px 5px;gap:5px}
+  .rail {font-size:13px;gap:5px}
+  .node .dot {right:6px;top:6px;height:6px;width:6px}
+  .long {display:none}
+  .short {display:inline}
+  .scenario {gap:5px 10px}
+  .scenario small {width:100%;text-align:center;font-size:12px}
+  .node small {font-size:11.5px}
+  .node b {font-size:13.5px}
+  .legend {gap:12px}
+  .audit {gap:4px}
+  .audit small {width:100%}
+}
+@media(max-width:440px){
+  .gpu .node {padding:16px 3px}
+  .node b {font-size:12px}
+  .node small {word-break:normal}
+  .node small {font-size:10.5px}
+  .rail {font-size:12px;gap:3px}
+  .node small {text-wrap:balance}
+  .rail svg {width:16px}
+  .zone {margin-bottom:10px}
+  .gpu {--space:16px}
+  .feedback {font-size:11px}
+  .key {font-size:11px}
+  h2 {font-size:14px}
+}
+@media(max-width:360px){
+  .rail svg {display:none}
+  .gpu {padding:12px}
+  .grid {--space:13px}
+  .merge,.feedback {--space:13px}
+}
+@media print { #detail,footer span:first-child{display:none} body {print-color-adjust:exact} }
+</style>
+</head>
+<body>
+<header>
+  <h1>SeerJAX<span>离线对战引擎</span></h1>
+  <div class="legend">
+    <span class="key"><i class="dot"></i>仓库自带</span>
+    <span class="key"><i class="dot check"></i>需本地快照</span>
+  </div>
+</header>
+<div class="grid">
+  <div class="rail preset"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4Z"/></svg>固定 2v2</div>
+  <div class="rail rules"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M8 3v6M16 9v6M10 15v6" stroke-width="3"/></svg>预设 6v6</div>
+  <div class="rail team"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Z M2 12l10 5 10-5M2 17l10 5 10-5"/></svg>完整 6v6</div>
+  <button class="node preset" data-id="preset"><b>内置面板</b><small>双方各两只精灵</small></button>
+  <button class="node rules" data-id="effects"><b>技能与魂印</b><small>图鉴与效果快照</small></button>
+  <button class="node team" data-id="catalog"><b>OpenSeer</b><small>图鉴与规则图</small></button>
+  <div class="wire"><i class="arrow"></i></div><div class="wire"><i class="arrow"></i></div><div class="wire"><i class="arrow"></i></div>
+  <button class="node preset" data-id="fixed"><b>固定阵容</b><small>首发与替补</small></button>
+  <button class="node rules" data-id="pool"><b>组队与配装</b><small>精灵池与抽取权重</small></button>
+  <button class="node team" data-id="draft"><b>仓库与禁选</b><small>选队、装备与禁用</small></button>
+</div>
+<div class="merge"><i class="fork"></i><i class="arrow"></i></div>
+<button class="scenario" data-id="scenario">
+  <span class="tag">选择一种场景</span>
+  <b>载入规则与阵容</b>
+  <small>battle.load_scenario</small>
+</button>
+<div class="trunk wire"><i class="arrow"></i></div>
+<section class="gpu">
+  <div class="zone">
+    <h2>JAX · CUDA 对战</h2>
+    <span class="tag">单局与批量环境</span>
+  </div>
+  <div class="grid">
+    <button class="node" data-id="observe"><b>分席观测</b><small><span class="long">可见战况与回合历史</span><span class="short">可见战况</span></small><i class="right"></i></button>
+    <button class="node" data-id="actions"><b>双方动作</b><small>合法动作掩码</small><i class="right"></i></button>
+    <button class="node" data-id="step"><b>状态转移</b><small><span class="long">结算、奖励与终局</span><span class="short">奖励与终局</span></small></button>
+  </div>
+  <div class="feedback"><span>下一步观测</span></div>
+  <button class="audit" data-id="batch">
+    <span class="row"><b>批量环境</b>env.step</span>
+    <small>保留终局结果 · 仅重开已结束的对局</small>
+  </button>
+</section>
+<button class="audit" data-id="interfaces">
+  <span class="row"><b>扩展接口</b>Model · Policy · Algorithm</span>
+  <small>Python 类型声明</small>
+</button>
+<button class="audit" data-id="extras">
+  <span class="row"><b>独立 GPU 实现</b>CUDA C++ · Triton</span>
+  <small>固定 1v1 · 受限规则的 6v6</small>
+</button>
+<footer><span>点选模块查看说明和源码，按 Esc 关闭</span><span>SeerJAX · 离线模拟</span></footer>
+<aside id="detail" role="dialog" aria-labelledby="heading" aria-describedby="summary" hidden>
+  <button id="close" aria-label="关闭">×</button><h3 id="heading"></h3><p id="summary"></p><code></code>
+</aside>
+<script>
+const notes = {
+  "preset": [
+    "内置 2v2 面板",
+    "双方使用固定的能力值、技能和套装。规则表随仓库提供，首次运行无需下载数据。",
+    ["config/pvp-2v2.json", "seerjax/pvp_2v2/__init__.py"]
+  ],
+  "effects": [
+    "图鉴、技能与魂印",
+    "预设 6v6 读取本地图鉴、公开规则及技能和魂印快照。载入时核对摘要、技能编号和魂印归属，再将可用效果绑定到对战事件。",
+    ["docs/data.md", "config/effects.lock.json", "seerjax/pvp_6v6/library.py"]
+  ],
+  "catalog": [
+    "OpenSeer 规则移植",
+    "完整图鉴路径使用 OpenSeer 1.3.16 的冻结数据。离线工具生成图鉴、配装表和规则图。引擎加载静态表，在 JAX CUDA 内核中执行规则。",
+    ["docs/data.md", "seerjax/full/catalog.py", "seerjax/full/kernel.py", "tools/openseer/NOTICE"]
+  ],
+  "fixed": [
+    "固定阵容与首发",
+    "用 rules.CALIBRATED 选择 2v2。场景按首发配置排列出战顺序，直接进入战斗。单局示例使用内置阵容，展示双方各提交一次动作。",
+    ["seerjax/pvp_2v2/__init__.py", "examples/battle.py"]
+  ],
+  "pool": [
+    "6v6 预设队伍",
+    "原生规则依据精灵池、配装和权重生成候选表，在 GPU 上抽取阵容。竞技模式还检查赛季、禁用和限池条件。",
+    ["seerjax/data/team_building.py", "seerjax/pvp_6v6/scenario.py", "seerjax/engine/sampling.py"]
+  ],
+  "draft": [
+    "6v6 仓库与禁选",
+    "使用 rules.OPENSEER 时，双方先从各自仓库挑选精灵，再选全队装备。禁用阶段公开物种名单，随后暗选首发和替补。各阶段共用动作数组，动作含义由当前阶段决定。",
+    ["seerjax/full/scenario.py", "seerjax/engine/bp.py"]
+  ],
+  "scenario": [
+    "载入并复用场景",
+    "battle.load_scenario 返回可复用的场景。2v2 使用 rules.CALIBRATED，6v6 使用 rules.PVP_6V6。选择完整图鉴时再传入 engine=rules.OPENSEER。同批次的对局共享规则表。",
+    ["seerjax/battle.py", "seerjax/rules.py", "seerjax/engine/compiler.py"]
+  ],
+  "observe": [
+    "分席观测与公开历史",
+    "battle.observe 分别给出两个席位的特征、动作掩码和决策标志。各席位只接收自己的视角。批量环境开启 history=True 后，env.observe 还提供最近六个已结算回合的公开历史。",
+    ["seerjax/engine/state.py", "seerjax/entities.py", "docs/api.md"]
+  ],
+  "actions": [
+    "提交双方动作",
+    "每局提交两个整数动作编号。按当前席位的 mask 选择可用动作。若一方已经停止选队或正在等待对手补位，即使 need 为假，也要为该方提交掩码允许的动作。",
+    ["seerjax/engine/actions.py", "seerjax/engine/battle.py"]
+  ],
+  "step": [
+    "结算与终局",
+    "battle.step 按当前阶段处理双方动作，返回新状态、双方奖励和非法输入标志。单局结束时保留终局状态，可用 battle.restart 重开。完整图鉴的战斗由独立的规则图执行。",
+    ["seerjax/engine/battle.py", "seerjax/full/battle.py", "seerjax/full/program.py"]
+  ],
+  "batch": [
+    "批量推进与自动重开",
+    "env.step 同时返回下一批对局和本步结果。查看本步结果中的 state.done 与 rewards 可读取终局标志和奖励。下一批中只有已结束的对局会重开，其他对局继续推进。",
+    ["seerjax/env.py", "examples/batched_env.py"]
+  ],
+  "interfaces": [
+    "模型、策略和算法接口",
+    "三个 Protocol 声明输入和输出类型。外部组件自行定义参数、记忆和状态，具体实现由调用方提供。离线引擎可直接接收动作数组。",
+    ["seerjax/interfaces.py", "docs/api.md"]
+  ],
+  "extras": [
+    "独立 CUDA C++ 和 Triton 内核",
+    "固定 1v1 和受限规则的 6v6 分别提供两种 GPU 实现，独立于主引擎运行。固定 1v1 也可通过 JAX FFI 调用。完整图鉴使用主引擎的 JAX CUDA 移植。",
+    ["extras/README.md", "extras/duel/README.md", "extras/openseer/README.md"]
+  ]
+};
+const panel=document.getElementById('detail'), dismiss=document.getElementById('close');
+let active=null;
+function hide(refocus=false) {
+  if(!active) return;
+  const last=active;
+  active=null;
+  last.setAttribute('aria-expanded','false');
+  panel.hidden=true;
+  if(refocus) last.focus();
+}
+function place(){
+  if(!active) return;
+  const b=document.body.getBoundingClientRect(), a=active.getBoundingClientRect();
+  const left=Math.min(b.width-panel.offsetWidth,Math.max(0,a.left-b.left+(a.width-panel.offsetWidth)/2));
+  const below=a.bottom-b.top+7;
+  const top=below+panel.offsetHeight>b.height ? a.top-b.top-panel.offsetHeight-7 : below;
+  panel.style.left=left+'px'; panel.style.top=Math.max(0,top)+'px';
+}
+for (const btn of document.querySelectorAll('[data-id]')) {
+  const id=btn.dataset.id, [label,description,paths]=notes[id];
+  const snapshot=btn.closest('body > .grid') && !btn.classList.contains('preset');
+  if(btn.closest('body > .grid')){
+    const mark=document.createElement('i');
+    mark.className=snapshot?'dot check':'dot';
+    btn.appendChild(mark);
+  }
+  btn.setAttribute('aria-label',label+(snapshot?'，需本地快照':'')+'，查看详情');
+  btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('aria-controls','detail');
+  btn.setAttribute('aria-haspopup','dialog');
+  btn.addEventListener('click',()=>{
+    if(active===btn){hide(true);return}
+    hide();active=btn;
+    panel.querySelector('h3').textContent=label;
+    panel.querySelector('p').textContent=description;
+    panel.querySelector('code').replaceChildren(...paths.map(path=>{
+      const link=document.createElement('a');
+      link.textContent=path;
+      link.href='../'+path;
+      link.target='_blank';
+      link.rel='noopener';
+      return link;
+    }));
+    panel.hidden=false;btn.setAttribute('aria-expanded','true');place();
+    dismiss.focus({preventScroll:true});
+    panel.scrollIntoView({block:'nearest',inline:'nearest'});
+  });
+}
+dismiss.onclick=()=>hide(true);
+document.addEventListener('keydown',e=>{
+  if(!active) return;
+  if(e.key==='Escape') hide(true);
+  if(e.key==='Tab'){
+    const last=panel.querySelector('a:last-child');
+    if(e.shiftKey && document.activeElement===dismiss){e.preventDefault();last.focus()}
+    else if(!e.shiftKey && document.activeElement===last){e.preventDefault();dismiss.focus()}
+  }
+});
+document.addEventListener('pointerdown',e=>{if(active&&!panel.contains(e.target)&&!active.contains(e.target))hide()});
+window.addEventListener('resize',place);
+</script>
+</body>
+</html>
