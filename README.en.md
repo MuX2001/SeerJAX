@@ -25,21 +25,19 @@
 
 SeerJAX is a JAX battle engine for self-play in Seer. It runs team selection, drafting, turn resolution and resets in parallel on NVIDIA GPUs. Scenarios range from fixed 2v2 teams to 6v6 battles with the full catalog.
 
-[SeerTrace](https://github.com/MuX2001/SeerTrace) collects locally cached replays and exports each turn’s moves, switches and damage as CSV and JSONL.
+[SeerTrace](https://github.com/MuX2001/SeerTrace) collects replays and exports turn-by-turn data as CSV and JSONL.
 
 ## Training speed
 
+JAX PPO · RTX 5060 Ti · i5-12600KF · Joint steps/s including updates · [Methods](benchmarks/README.md#english)
+
 ### 6v6 · Full catalog
 
-With the same JAX PPO trainer and 8,192 parallel battles, SeerJAX reached **280,783 steps/s**, **1.30×** the rate of OpenSeer on 16 threads.
+OpenSeer led at the three smaller batch sizes. At 8,192 battles, SeerJAX reached **280,783 steps/s**, **1.30×** OpenSeer’s rate on 16 threads.
 
-![6v6 PPO training throughput. OpenSeer leads at 128 to 4,096 battles and SeerJAX leads at 8,192.](benchmarks/figures/throughput.svg)
+![SeerJAX and OpenSeer training speeds at four batch sizes](benchmarks/figures/throughput.svg)
 
-RTX 5060 Ti · i5-12600KF · [Methods and results](benchmarks/README.md#english) · [Port validation](benchmarks/fidelity.md#english)
-
-### 6v6 · GPU backends
-
-All three engines use the same JAX PPO trainer on a subset of 27 species, 134 builds and 142 moves. Rates are joint steps per second, including policy updates.
+### 6v6 · 27-species subset
 
 | Parallel battles | SeerJAX | SeerCUDA | SeerTriton |
 | ---: | ---: | ---: | ---: |
@@ -48,11 +46,9 @@ All three engines use the same JAX PPO trainer on a subset of 27 species, 134 bu
 | 4,096 | **547,316** | 448,838 | 71,848 |
 | 8,192 | **599,093** | 362,181 | 128,335 |
 
-[Window timings](benchmarks/six.csv) · [Methods](benchmarks/README.md#english) · [Step latency](benchmarks/README.md#受限-6v6-单步延迟) · [CUDA and Triton sources](extras/openseer/README.md)
+### 1v1 · Fixed opponent
 
-### 1v1 · GPU backends
-
-With 512 parallel duels, each of six seeds trained for 2,097,152 steps and played 4,096 games against a fixed opponent, alternating sides.
+512 parallel duels · 6 seeds · 4,096 evaluation games per seed, alternating sides
 
 | Engine | Training steps/s | Initial score | Final score |
 | --- | ---: | ---: | ---: |
@@ -60,29 +56,29 @@ With 512 parallel duels, each of six seeds trained for 2,097,152 steps and playe
 | SeerCUDA | 9,879,810 | 60.91% | 81.89% |
 | SeerTriton | 10,296,636 | 60.91% | 81.88% |
 
-[Per-seed results](benchmarks/duel.csv) · [1v1 simulation throughput](benchmarks/scaling.md#english-summary) · [CUDA and Triton sources](extras/duel/README.md)
+[Full catalog CSV](benchmarks/training.csv) · [6v6 subset CSV](benchmarks/six.csv) · [1v1 CSV](benchmarks/duel.csv) · [Port validation](benchmarks/fidelity.md#english)
 
 <details>
-<summary>Historical results · seerjax-v1 vs. OpenSeer and Fight Lab</summary>
+<summary>Historical results · Small-scale 6v6 · seerjax-v1, OpenSeer, Fight Lab</summary>
 
-| 6v6 training | Battles | seerjax-v1 steps/s | Baseline steps/s | Ratio |
-| --- | ---: | ---: | ---: | ---: |
-| OpenSeer · MLP | 128 | 109,661 | 40,352 | 2.72× |
-| OpenSeer · MLP | 4,096 | 1,121,701 | 301,538 | 3.72× |
-| Fight Lab · MLP | 128 | 160,505 | 3,935 | 40.79× |
-| Fight Lab · Transformer | 128 | 5,399 | 2,002 | 2.70× |
+| Baseline · Model | Species | Battles | seerjax-v1 steps/s | Baseline steps/s | Ratio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| OpenSeer · MLP | 24 | 128 | 109,661 | 40,352 | 2.72× |
+| OpenSeer · MLP | 24 | 4,096 | 1,121,701 | 301,538 | 3.72× |
+| Fight Lab · MLP | 16 | 128 | 160,505 | 3,935 | 40.79× |
+| Fight Lab · Transformer | 21 | 128 | 5,399 | 2,002 | 2.70× |
 
-The earlier engine and the baselines used different rules and observations. [Historical results](benchmarks/historical.md#english-summary)
+Rules and observations varied by engine. [Full report](benchmarks/historical.md#english-summary)
 
 </details>
 
 ## Policy rankings
 
-The 45 final policies played 126,720 games in a 6v6 round robin. **Belief-PPO + GNN** took first place with 5,036 wins, 106 draws and 490 losses, scoring **90.36%**.
+**Belief-PPO + GNN** scored **90.36%**, topping a 45-policy 6v6 round robin across 126,720 games.
 
 ![Final 6v6 policy scores for nine algorithms and five models](benchmarks/figures/rankings.svg)
 
-Training budgets varied. Each policy played 5,632 games. A win earns 1 point, a draw 0.5 and a loss 0. Bold marks the best score in each column. [Standings and training steps](benchmarks/rankings.csv) · [Format](benchmarks/README.md#english)
+Each policy played 5,632 games. Training budgets varied. [Standings and steps](benchmarks/rankings.csv) · [Format](benchmarks/README.md#english)
 
 ## Quick start
 

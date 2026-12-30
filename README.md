@@ -25,21 +25,19 @@
 
 SeerJAX 是基于 JAX 的《赛尔号》自博弈对战引擎。它在 NVIDIA GPU 上并行完成组队、禁选、回合结算和自动重开，支持固定阵容 2v2 和完整图鉴 6v6。
 
-[SeerTrace](https://github.com/MuX2001/SeerTrace) 可从本地缓存采集对战回放，将每回合的出招、换宠和伤害导出为 CSV 和 JSONL。
+[SeerTrace](https://github.com/MuX2001/SeerTrace) 可采集对战回放，按回合导出 CSV 和 JSONL。
 
 ## 训练速度
 
+JAX PPO · RTX 5060 Ti · i5-12600KF · 联合步/秒（含策略更新） · [测量方法](benchmarks/README.md)
+
 ### 6v6 · 完整图鉴
 
-同一套 JAX PPO，8,192 局并行时，SeerJAX 达到 **280,783 步/秒**，是 OpenSeer 16 线程的 **1.30 倍**。
+OpenSeer 在前三档领先。8,192 局时，SeerJAX 达 **280,783 步/秒**，是 OpenSeer（16 线程）的 **1.30 倍**。
 
-![6v6 PPO 训练吞吐，128 至 4,096 局时 OpenSeer 领先，8,192 局时 SeerJAX 领先](benchmarks/figures/throughput.svg)
+![SeerJAX 与 OpenSeer 在四档并行局数下的训练速度](benchmarks/figures/throughput.svg)
 
-RTX 5060 Ti · i5-12600KF · [计时方法与数据](benchmarks/README.md) · [移植一致性](benchmarks/fidelity.md)
-
-### 6v6 · 三种 GPU 后端
-
-三个后端用同一套 JAX PPO，在 27 种精灵、134 套配装和 142 个技能的规则子集上训练。下表为每秒联合步数，含策略更新。
+### 6v6 · 规则子集（27 种精灵）
 
 | 并行局数 | SeerJAX | SeerCUDA | SeerTriton |
 | ---: | ---: | ---: | ---: |
@@ -48,11 +46,9 @@ RTX 5060 Ti · i5-12600KF · [计时方法与数据](benchmarks/README.md) · [�
 | 4,096 | **547,316** | 448,838 | 71,848 |
 | 8,192 | **599,093** | 362,181 | 128,335 |
 
-[逐次计时](benchmarks/six.csv) · [测量方法](benchmarks/README.md#6v6-三后端训练) · [单步延迟](benchmarks/README.md#受限-6v6-单步延迟) · [CUDA 与 Triton 源码](extras/openseer/README.md)
+### 1v1 · 固定对手
 
-### 1v1 · 三种 GPU 后端
-
-512 局并行，6 个种子。每个种子训练 2,097,152 步，对固定对手换边评测 4,096 局。
+512 局并行 · 6 个种子 · 每个种子换边评测 4,096 局
 
 | 后端 | 训练步/秒 | 初始得分率 | 最终得分率 |
 | --- | ---: | ---: | ---: |
@@ -60,29 +56,29 @@ RTX 5060 Ti · i5-12600KF · [计时方法与数据](benchmarks/README.md) · [�
 | SeerCUDA | 9,879,810 | 60.91% | 81.89% |
 | SeerTriton | 10,296,636 | 60.91% | 81.88% |
 
-[逐种子数据](benchmarks/duel.csv) · [1v1 模拟吞吐](benchmarks/scaling.md) · [CUDA 与 Triton 源码](extras/duel/README.md)
+[完整图鉴 CSV](benchmarks/training.csv) · [6v6 子集 CSV](benchmarks/six.csv) · [1v1 CSV](benchmarks/duel.csv) · [移植一致性](benchmarks/fidelity.md)
 
 <details>
-<summary>历史对照 · seerjax-v1 与 OpenSeer、Fight Lab</summary>
+<summary>小规模 6v6 历史对照 · seerjax-v1、OpenSeer、Fight Lab</summary>
 
-| 6v6 训练 | 并行局数 | seerjax-v1 步/秒 | 对照组步/秒 | 倍率 |
-| --- | ---: | ---: | ---: | ---: |
-| OpenSeer · MLP | 128 | 109,661 | 40,352 | 2.72× |
-| OpenSeer · MLP | 4,096 | 1,121,701 | 301,538 | 3.72× |
-| Fight Lab · MLP | 128 | 160,505 | 3,935 | 40.79× |
-| Fight Lab · Transformer | 128 | 5,399 | 2,002 | 2.70× |
+| 对照组 · 模型 | 精灵种数 | 并行局数 | seerjax-v1 步/秒 | 对照组步/秒 | 倍率 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| OpenSeer · MLP | 24 | 128 | 109,661 | 40,352 | 2.72× |
+| OpenSeer · MLP | 24 | 4,096 | 1,121,701 | 301,538 | 3.72× |
+| Fight Lab · MLP | 16 | 128 | 160,505 | 3,935 | 40.79× |
+| Fight Lab · Transformer | 21 | 128 | 5,399 | 2,002 | 2.70× |
 
-早期引擎与对照组使用的规则和观测不同。[历史报告](benchmarks/historical.md)
+各引擎的规则和观测不同。[历史报告](benchmarks/historical.md)
 
 </details>
 
 ## 策略排名
 
-45 个最终策略参加 6v6 换边循环赛，共 126,720 局。**Belief-PPO + GNN** 排名第一，5,036 胜、106 平、490 负，得分率 **90.36%**。
+45 个策略参加 6v6 换边循环赛，共 126,720 局。**Belief-PPO + GNN** 得分率最高（**90.36%**）。
 
 ![6v6 最终策略得分率，按 9 种算法和 5 种模型排列](benchmarks/figures/rankings.svg)
 
-各策略训练步数不同，评测均为 5,632 局。胜计 1 分，平计 0.5 分，负计 0 分。粗体为每列最高分。[完整排名与训练步数](benchmarks/rankings.csv) · [赛制](benchmarks/README.md#策略联赛)
+每个策略评测 5,632 局，训练步数各异。[排名与步数](benchmarks/rankings.csv) · [赛制](benchmarks/README.md#策略联赛)
 
 ## 快速开始
 
