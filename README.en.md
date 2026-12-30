@@ -14,7 +14,18 @@
   <a href="docs/api.md#english-quick-guide">API</a>
 </p>
 
+[![SeerJAX architecture showing battle data, rule modeling and parallel self-play on the GPU](architecture.png)](architecture.png)
+
+<p align="center">
+  <a href="docs/stack.html">Interactive diagram (open locally, Chinese)</a> ·
+  <a href="seerjax/battle.py">Single battle</a> ·
+  <a href="seerjax/env.py">Batched environment</a> ·
+  <a href="seerjax/interfaces.py">Extension interfaces</a>
+</p>
+
 SeerJAX is a JAX battle engine for self-play in Seer. It runs team selection, drafting, turn resolution and resets in parallel on NVIDIA GPUs. Scenarios range from fixed 2v2 teams to 6v6 battles with the full catalog.
+
+[SeerTrace](https://github.com/MuX2001/SeerTrace) collects locally cached replays and exports each turn’s moves, switches and damage as CSV and JSONL.
 
 ## Training speed
 
@@ -88,16 +99,7 @@ python -m examples.batched_env
 
 The first example advances one step. The second runs eight battles in parallel. Run `python -m pytest -q` to check the engine.
 
-## Architecture
-
-[![SeerJAX architecture](architecture.png)](architecture.png)
-
-<p align="center">
-  <a href="docs/stack.html">Interactive diagram (open locally, Chinese)</a> ·
-  <a href="seerjax/battle.py">Single battle</a> ·
-  <a href="seerjax/env.py">Batched environment</a> ·
-  <a href="seerjax/interfaces.py">Extension interfaces</a>
-</p>
+## Battle modes
 
 | Scenario | Entry point | Inputs |
 | --- | --- | --- |

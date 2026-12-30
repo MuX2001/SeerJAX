@@ -14,7 +14,18 @@
   <a href="docs/api.md">API</a>
 </p>
 
+[![SeerJAX 架构图，展示对战数据、规则建模和 GPU 并行自博弈](architecture.png)](architecture.png)
+
+<p align="center">
+  <a href="docs/stack.html">交互架构图（本地打开）</a> ·
+  <a href="seerjax/battle.py">单局接口</a> ·
+  <a href="seerjax/env.py">批量环境</a> ·
+  <a href="seerjax/interfaces.py">策略与算法接口</a>
+</p>
+
 SeerJAX 是基于 JAX 的《赛尔号》自博弈对战引擎。它在 NVIDIA GPU 上并行完成组队、禁选、回合结算和自动重开，支持固定阵容 2v2 和完整图鉴 6v6。
+
+[SeerTrace](https://github.com/MuX2001/SeerTrace) 可从本地缓存采集对战回放，将每回合的出招、换宠和伤害导出为 CSV 和 JSONL。
 
 ## 训练速度
 
@@ -88,16 +99,7 @@ python -m examples.batched_env
 
 第一个示例执行一步，第二个并行运行八场对局。运行 `python -m pytest -q` 验证引擎。
 
-## 引擎架构
-
-[![SeerJAX 架构](architecture.png)](architecture.png)
-
-<p align="center">
-  <a href="docs/stack.html">交互架构图（本地打开）</a> ·
-  <a href="seerjax/battle.py">单局接口</a> ·
-  <a href="seerjax/env.py">批量环境</a> ·
-  <a href="seerjax/interfaces.py">策略与算法接口</a>
-</p>
+## 对战模式
 
 | 场景 | 入口 | 所需数据 |
 | --- | --- | --- |
