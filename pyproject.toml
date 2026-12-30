@@ -1,11 +1,16 @@
 [project]
 name = "seer-jax"
 version = "0.1.0"
-description = "Offline Seer battle simulation on NVIDIA GPUs with JAX"
+description = "GPU-accelerated offline Seer battle simulator for 6v6 self-play research"
+keywords = ["seer", "openseer", "jax", "cuda", "triton", "self-play", "battle-simulator"]
 license = "PolyForm-Noncommercial-1.0.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.13"
 dependencies = ["jax[cuda13]==0.12.2"]
+
+[project.urls]
+Repository = "https://github.com/MuX2001/SeerJAX"
+Issues = "https://github.com/MuX2001/SeerJAX/issues"
 
 [dependency-groups]
 dev = ["numpy>=2.2", "pytest>=8", "ruff>=0.11"]

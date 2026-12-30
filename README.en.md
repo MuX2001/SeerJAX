@@ -18,7 +18,7 @@ SeerJAX is a JAX battle engine for self-play in Seer. It runs team selection, dr
 
 ## Training speed
 
-### 6v6 · SeerJAX vs. OpenSeer
+### 6v6 · Full catalog
 
 With the same JAX PPO trainer and 8,192 parallel battles, SeerJAX reached **280,783 steps/s**, **1.30×** the rate of OpenSeer on 16 threads.
 
@@ -26,9 +26,22 @@ With the same JAX PPO trainer and 8,192 parallel battles, SeerJAX reached **280,
 
 RTX 5060 Ti · i5-12600KF · [Methods and results](benchmarks/README.md#english) · [Port validation](benchmarks/fidelity.md#english)
 
+### 6v6 · GPU backends
+
+All three engines use the same JAX PPO trainer on a subset of 27 species, 134 builds and 142 moves. Rates are joint steps per second, including policy updates.
+
+| Parallel battles | SeerJAX | SeerCUDA | SeerTriton |
+| ---: | ---: | ---: | ---: |
+| 128 | 44,214 | **51,750** | 2,941 |
+| 1,024 | 254,604 | **284,976** | 19,673 |
+| 4,096 | **547,316** | 448,838 | 71,848 |
+| 8,192 | **599,093** | 362,181 | 128,335 |
+
+[Window timings](benchmarks/six.csv) · [Methods](benchmarks/README.md#english) · [Step latency](benchmarks/README.md#受限-6v6-单步延迟) · [CUDA and Triton sources](extras/openseer/README.md)
+
 ### 1v1 · GPU backends
 
-All three engines used JAX PPO with 512 parallel duels and six seeds. Each seed trained for 2,097,152 steps and played 4,096 games against a fixed opponent, alternating sides.
+With 512 parallel duels, each of six seeds trained for 2,097,152 steps and played 4,096 games against a fixed opponent, alternating sides.
 
 | Engine | Training steps/s | Initial score | Final score |
 | --- | ---: | ---: | ---: |
@@ -36,7 +49,7 @@ All three engines used JAX PPO with 512 parallel duels and six seeds. Each seed 
 | SeerCUDA | 9,879,810 | 60.91% | 81.89% |
 | SeerTriton | 10,296,636 | 60.91% | 81.88% |
 
-[Per-seed results](benchmarks/duel.csv) · [Restricted 6v6 step latency](benchmarks/README.md#受限-6v6-单步延迟) · [1v1 simulation throughput](benchmarks/scaling.md#english-summary) · [CUDA and Triton sources](extras/README.md)
+[Per-seed results](benchmarks/duel.csv) · [1v1 simulation throughput](benchmarks/scaling.md#english-summary) · [CUDA and Triton sources](extras/duel/README.md)
 
 <details>
 <summary>Historical results · seerjax-v1 vs. OpenSeer and Fight Lab</summary>

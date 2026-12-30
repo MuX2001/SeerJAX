@@ -18,7 +18,7 @@ SeerJAX 是基于 JAX 的《赛尔号》自博弈对战引擎。它在 NVIDIA GP
 
 ## 训练速度
 
-### 6v6 · SeerJAX 与 OpenSeer
+### 6v6 · 完整图鉴
 
 同一套 JAX PPO，8,192 局并行时，SeerJAX 达到 **280,783 步/秒**，是 OpenSeer 16 线程的 **1.30 倍**。
 
@@ -26,9 +26,22 @@ SeerJAX 是基于 JAX 的《赛尔号》自博弈对战引擎。它在 NVIDIA GP
 
 RTX 5060 Ti · i5-12600KF · [计时方法与数据](benchmarks/README.md) · [移植一致性](benchmarks/fidelity.md)
 
+### 6v6 · 三种 GPU 后端
+
+三个后端用同一套 JAX PPO，在 27 种精灵、134 套配装和 142 个技能的规则子集上训练。下表为每秒联合步数，含策略更新。
+
+| 并行局数 | SeerJAX | SeerCUDA | SeerTriton |
+| ---: | ---: | ---: | ---: |
+| 128 | 44,214 | **51,750** | 2,941 |
+| 1,024 | 254,604 | **284,976** | 19,673 |
+| 4,096 | **547,316** | 448,838 | 71,848 |
+| 8,192 | **599,093** | 362,181 | 128,335 |
+
+[逐次计时](benchmarks/six.csv) · [测量方法](benchmarks/README.md#6v6-三后端训练) · [单步延迟](benchmarks/README.md#受限-6v6-单步延迟) · [CUDA 与 Triton 源码](extras/openseer/README.md)
+
 ### 1v1 · 三种 GPU 后端
 
-三个后端共用 JAX PPO，512 局并行。每组 6 个种子，每个种子训练 2,097,152 步，对固定对手换边评测 4,096 局。
+512 局并行，6 个种子。每个种子训练 2,097,152 步，对固定对手换边评测 4,096 局。
 
 | 后端 | 训练步/秒 | 初始得分率 | 最终得分率 |
 | --- | ---: | ---: | ---: |
@@ -36,7 +49,7 @@ RTX 5060 Ti · i5-12600KF · [计时方法与数据](benchmarks/README.md) · [�
 | SeerCUDA | 9,879,810 | 60.91% | 81.89% |
 | SeerTriton | 10,296,636 | 60.91% | 81.88% |
 
-[逐种子数据](benchmarks/duel.csv) · [受限 6v6 单步延迟](benchmarks/README.md#受限-6v6-单步延迟) · [1v1 模拟吞吐](benchmarks/scaling.md) · [CUDA 与 Triton 源码](extras/README.md)
+[逐种子数据](benchmarks/duel.csv) · [1v1 模拟吞吐](benchmarks/scaling.md) · [CUDA 与 Triton 源码](extras/duel/README.md)
 
 <details>
 <summary>历史对照 · seerjax-v1 与 OpenSeer、Fight Lab</summary>

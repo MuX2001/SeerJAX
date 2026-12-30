@@ -1,6 +1,6 @@
 # 训练速度与策略排名
 
-[English](#english) · [6v6 训练](#6v6-自博弈训练) · [三后端训练](#1v1-三后端训练) · [策略排名](#策略联赛) · [6v6 单步](#受限-6v6-单步延迟) · [一致性](fidelity.md) · [历史对照](historical.md)
+[English](#english) · [6v6 训练](#6v6-自博弈训练) · [6v6 后端](#6v6-三后端训练) · [1v1 后端](#1v1-三后端训练) · [策略排名](#策略联赛) · [6v6 单步](#受限-6v6-单步延迟) · [一致性](fidelity.md) · [历史对照](historical.md)
 
 ## 6v6 自博弈训练
 
@@ -38,6 +38,23 @@
 [训练 CSV](training.csv) 每行对应一个并行规模、种子和系统。`steps_per_window` 为单窗联合步数，`window_1_ns` 至 `window_5_ns` 为计时窗口的实际耗时（纳秒）。`decisions` 和 `games` 分别统计有效席位决策与结束的对局，两项差异计数以 GPU 版同窗口结果为基准。表内没有预热数据。8,192 路单独启动进程，先编译样本打包操作再分配实测数据，以降低编译期间的显存峰值。
 
 </details>
+
+## 6v6 三后端训练
+
+| 并行局数 | SeerJAX | SeerCUDA | SeerTriton |
+| ---: | ---: | ---: | ---: |
+| 128 | 44,214 | **51,750** | 2,941 |
+| 1,024 | 254,604 | **284,976** | 19,673 |
+| 4,096 | **547,316** | 448,838 | 71,848 |
+| 8,192 | **599,093** | 362,181 | 128,335 |
+
+单位为联合步/秒，粗体为同批量最高值。[各窗口计时和对战统计](six.csv)
+
+- **规则**　27 种精灵、134 套配装、142 个技能，双方各抽六只直接开战。支持换人、强制补位和药剂，最多 49 回合。三个后端均使用这套规则，跳过禁选。上方完整图鉴测试使用不同的技能实现、观测和重开方式。
+- **后端**　SeerJAX 直接执行 JAX 对战逻辑。SeerCUDA 和 SeerTriton 通过 XLA FFI 调用[公开的 6v6 内核](../extras/openseer/README.md)。前者将规则编译成 CUDA C++ 设备函数，后者每组 32 局在 GPU 上解释执行 172,524 条指令组成的规则程序。
+- **训练**　单卡 RTX 5060 Ti。双方共用 FP32 MLP，607 个输入特征，隐藏层宽度 64，18 个动作和一个价值输出，共 40,147 个参数。每个后端从相同权重和对局开始，分别执行自博弈和 PPO 更新。
+- **计时**　预热两窗后重新初始化。每个种子运行五窗，每窗每局推进 64 步，再执行两次全批 PPO 更新。每窗随机排列后端顺序，串行运行，等待 GPU 完成后计时结束。吞吐按三个种子的总步数除以总耗时计算。计入观测、策略推理、数据布局转换、对战、终局奖励、重新抽队、优势估计和更新。
+- **核对**　首批 1,024 局的随机合法动作测试中，三个后端每局 1,115 个输出字段逐位相同。计时期间，每个后端完成 12,902,400 个联合步，结束 238,453 场对局。所有动作、终局标志和奖励逐步一致，非法动作数为零。
 
 ## 1v1 三后端训练
 
@@ -114,6 +131,8 @@
 **6v6 training** · Both engines used the same JAX PPO trainer on one RTX 5060 Ti and an i5-12600KF. OpenSeer 1.3.16 led at 128, 1,024 and 4,096 battles. At 8,192, SeerJAX reached 280,783 joint steps/s versus 216,735 on 16 threads. The best measured rates differed by 10% at different batch sizes.
 
 Timing includes inference, CPU–GPU transfers, battle resolution, resets to prebuilt openings, advantage estimation and PPO updates. It excludes team building, drafting, compilation and warm-up. All three systems matched on actions and terminal flags over 12,902,400 timed joint steps each. [Training data](training.csv) · [Simulation data](throughput.csv) · [Port validation](fidelity.md#english)
+
+**6v6 GPU backends** · All three engines trained the same two-seat JAX PPO policy on a shared subset of 27 species, 134 builds and 142 moves. Each game starts with six fighters per side and skips drafting. Timings include device layout conversion, observations, inference, simulation, team resampling after each game, advantage estimation and two full-batch updates per 64 steps. We pooled five windows per seed across three seeds after two warm-up windows. SeerCUDA compiles the rule graph to device functions. SeerTriton interprets it on the GPU. [Rates and counts](six.csv)
 
 **1v1 training** · The three GPU backends used the same JAX PPO trainer against a fixed opponent. Each of six seeds ran 64 iterations of 512 duels × 64 steps. Rates pool the timed steps and wall time across seeds. Paired 95% bootstrap intervals for median throughput ratios all include 1. The last JAX process logged an XLA device timer warning. All synchronized wall times are included. [Training and scores](duel.csv)
 
